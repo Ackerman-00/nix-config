@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
-# model-cascade.sh - print the CI free-model fallback chain, strongest first.
-#
-# The order lives in tools/model-rank.txt (data, not code) so a new model can
-# be ranked without touching this script. Ids the catalog stopped serving are
-# dropped; ids it newly serves are appended and announced on stderr, so the
-# agent can research and rank them on the next run.
+# model-cascade.sh - free-model chain from live catalog + benchmark-ranked model-rank.txt
+# retired ids dropped, new ids appended and announced on stderr for re-ranking
 set -uo pipefail
 
 CATALOG="${OC_MODELS_URL:-https://opencode.ai/inference/v1/models}"

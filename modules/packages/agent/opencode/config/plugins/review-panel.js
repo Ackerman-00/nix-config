@@ -310,10 +310,7 @@ export default {
 
       const hash = hashString(diffText)
 
-      // Establish the baseline before any other check. The baseline is the diff
-      // as it stood when this session opened, so the panel only ever reviews
-      // what the session itself changed. Capturing it later would let the
-      // agent's own edit become the baseline and escape review.
+      // baseline first: later capture lets the agent's own edit escape review
       if (requireSessionChange) {
         if (!current.baseline) {
           current.baseline = hash
@@ -331,11 +328,7 @@ export default {
       return { diff: diffText, hash, changedLines, files: status.length }
     }
 
-    // The panel runs concurrently with the agent's turn. It cannot be awaited
-    // inside the context hook: a mutation of event.system made after an await
-    // never reaches the model, because the system prompt is snapshotted when
-    // the hook is entered. The findings are delivered as a synthetic message
-    // instead, which is the only asynchronous channel the model actually reads.
+    // panel runs async: post-await system mutations never reach the model
     async function runPanel(sessionID, diffText, panelTimeoutMs) {
       const prompt = `${REVIEWER_PROMPT}\n\nDIFF:\n${
         diffText.length > maxDiffChars

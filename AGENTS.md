@@ -18,7 +18,7 @@ NixOS flake for host `quietcraft`. Hardware: AMD Ryzen 5 5600G, Vega 7 iGPU, AMD
 - Simplify. Remove dead code and needless abstraction. Keep modules small and declarative.
 - Use current syntax: `lib.mkIf`, `lib.mkMerge`, `lib.mkDefault`, `inherit`, `lib.getExe`.
 - Avoid `with pkgs;`, `rec`, `lib.mdDoc`, and deprecated or renamed options. Check the release notes for renames.
-- Comments: none, except a short `# title` above a block when needed. Never leave commented-out code.
+- Comments: short `#topic` labels only - one line, a few words, naming a constraint the code cannot show (fedora-nexus rule). Keep a comment only when a future maintainer would delete working code without it: a version floor, the WHY of a pin, a license/SPDX proof, a harness gotcha. No incident narratives, dated lesson logs, banners, restated code, commented-out code or essays. `tools/check-fresh-install.sh` fails comment blocks over 2 lines in first-party `.nix`/`.sh`.
 - Never invent an option. Confirm it exists in this nixpkgs before using it.
 - After every fix, find the root cause, grep for the same pattern, and add a cheap guard. Follow `root-cause-foresight`.
 - Run `nix fmt $(git ls-files '*.nix')`, `deadnix`, `statix` before verifying.

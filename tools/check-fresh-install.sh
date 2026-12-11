@@ -119,6 +119,27 @@ grep -q "superpowers plugin" .github/workflows/opencode-schedule.yml \
 grep -qE '\^improve:' tools/verify-nix-config.sh \
   && ok "verify requires improve/why/skills/smoke relay lines" || fail "verify does not require improvement relay lines"
 
+echo "== comment policy (short labels, no multi-line blocks) =="
+python3 - <<'PY' || FAIL=1
+import glob, sys
+bad = []
+files = [f for pat in ("modules/**/*.nix", "tools/*.sh", "hosts/**/*.nix", "home.nix", "flake.nix") for f in glob.glob(pat, recursive=True) if "overrides" not in f]
+for f in sorted(set(files)):
+    run = []
+    for i, l in enumerate(open(f, errors="ignore").read().splitlines() + [""], 1):
+        s = l.strip()
+        if s.startswith("#") and not s.startswith("#!"):
+            run.append(i)
+        else:
+            if len(run) > 2:
+                bad.append(f"{f}:{run[0]} ({len(run)} lines)")
+            run = []
+for b in bad:
+    print("FAIL comment block over 2 lines:", b)
+print("OK   no comment block over 2 lines in first-party nix/sh" if not bad else f"FAIL {len(bad)} comment block(s) - trim to a one-line label")
+sys.exit(1 if bad else 0)
+PY
+
 if [ "$FAIL" -ne 0 ]; then
   echo "FRESH-INSTALL CHECK FAILED"
   exit 1

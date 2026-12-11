@@ -1,11 +1,6 @@
 #!/usr/bin/env bash
-# check-owner-hardware.sh - the CI stub must never reach the owner's machine.
-#
-# Verification copies tools/ci-hardware.nix over hardware-configuration.nix and
-# re-locks the local-hardware input to it. Forgetting either step pushes a flake
-# whose lock narHash does not match the owner's real hardware file, so every
-# `nh os switch` fails on a NAR hash mismatch. This checks both, and --restore
-# undoes both.
+# check-owner-hardware.sh - CI stub must never reach the owner's flake.lock
+# stub lock breaks every nh switch with a NAR hash mismatch; --restore undoes both
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 

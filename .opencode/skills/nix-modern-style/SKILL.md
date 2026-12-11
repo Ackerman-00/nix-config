@@ -16,7 +16,7 @@ Kernel-developer rules: small modules, one concern each, explicit over clever, n
 - `lib.mkIf`, `lib.mkMerge`, `lib.mkDefault`. Use `lib.mkForce` only with a reason.
 - Use `lib.mkEnableOption` and typed options for anything reused.
 - Run `nix fmt $(git ls-files '*.nix')`, `deadnix`, `statix`. Fix what they report.
-- Comments: none, except one short `# title` above a block.
+- Comments: short `#topic` labels only - one line naming a constraint the code cannot show (version floor, WHY of a pin, license proof, harness gotcha). No narratives, dated logs, banners, restated code, commented-out code or essays.
 
 ## Safe AMD optimization (Ryzen 5 5600G, Vega 7)
 

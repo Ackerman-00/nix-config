@@ -15,7 +15,7 @@ description: Peak-quality, no-slop engineering rules for every change in this re
 - Smallest diff that fixes the root cause. One concern per commit.
 - No feature nobody asked for. No wrapper with one caller. No option with one value. No dead code. No TODO.
 - Names say what the code does. That is the documentation.
-- Comments: none. The only allowed comment is one short `# title` above a block.
+- Comments: short `#topic` labels only - one line naming a constraint the code cannot show (version floor, WHY of a pin, license proof, harness gotcha). No narratives, dated logs, banners, restated code, commented-out code or essays.
 - Sorted lists, `inherit` over repeated names, `lib.getExe`, `finalAttrs`, no `rec`, no `with pkgs;` at file level.
 
 ## Self-review before commit

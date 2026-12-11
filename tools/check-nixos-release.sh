@@ -1,13 +1,6 @@
 #!/usr/bin/env bash
-# check-nixos-release.sh - live check: which NixOS release is newest, and does this
-# flake track it? Nothing about the release is hardcoded here: candidates are
-# derived from system.stateVersion and probed against channels.nixos.org, where
-# an unreleased channel answers 404 (verified: nixos-27.05, 2026-12-11).
-#
-# system.stateVersion NEVER changes (it records the first-install release).
-# What must float is the nixpkgs input: either nixos-unstable, or exactly the
-# newest stable release branch. A pinned release branch older than the newest
-# stable, a pinned nixpkgs rev, or a stateVersion from the future all fail.
+# check-nixos-release.sh - live newest-stable probe; stateVersion never changes
+# nixpkgs input floats (nixos-unstable or newest branch); stale pin/rev fails
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 
