@@ -21,7 +21,11 @@
     networking = {
       hostName = "quietcraft";
       networkmanager.enable = true;
-      firewall.enable = true;
+      firewall = {
+        enable = true;
+        #rpfilter: 26.11 defaults loose
+        checkReversePath = "strict";
+      };
     };
 
     services.cloudflare-warp = {

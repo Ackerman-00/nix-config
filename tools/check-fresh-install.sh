@@ -108,7 +108,10 @@ grep -q "POSTHOG_API_KEY\|posthog" etc/nixos/modules/packages/media/hyperframes/
 
 echo "== explicit firewall + upower (Noctalia battery) =="
 grep -q "firewall.enable = true" etc/nixos/modules/system/network.nix \
+  || grep -q "firewall = {" etc/nixos/modules/system/network.nix \
   && ok "firewall explicitly enabled" || fail "networking.firewall.enable not set explicitly"
+grep -q 'checkReversePath = "strict"' etc/nixos/modules/system/network.nix \
+  && ok "reverse-path filtering pinned strict" || fail "networking.firewall.checkReversePath not pinned strict (26.11 defaults loose)"
 grep -q "upower.enable = true" etc/nixos/modules/desktop/services.nix \
   && ok "upower enabled (Noctalia battery)" || fail "services.upower not enabled - Noctalia battery feature dead"
 
