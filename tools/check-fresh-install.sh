@@ -33,6 +33,11 @@ if re.fullmatch(r"[0-9a-f]{40}", ref or ""):
     print(f"FAIL nixpkgs pinned to rev {ref} - float on nixos-unstable or the newest stable branch")
     sys.exit(1)
 print(f"OK   nixpkgs input ref: {ref} (run tools/check-nixos-release.sh live for staleness)")
+hw = json.load(open("flake.lock"))["nodes"].get("local-hardware", {}).get("original", {}).get("path", "")
+if hw != "/etc/nixos/hardware-configuration.nix":
+    print(f"FAIL local-hardware input is '{hw}', not the canonical /etc/nixos path - the CI mount and owner symlink assume it")
+    sys.exit(1)
+print("OK   local-hardware input is the canonical /etc/nixos path")
 PY
 
 echo "== docker refs float (latest/unstable only, never pinned) =="

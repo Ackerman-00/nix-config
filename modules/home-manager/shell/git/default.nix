@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   programs.git = {
     enable = true;
@@ -10,7 +10,7 @@
       credential.helper = "libsecret";
       push.autoSetupRemote = true;
       init.defaultBranch = "main";
-      safe.directory = [ "/etc/nixos" ];
+      safe.directory = [ "/etc/nixos" "${config.home.homeDirectory}/nix-config" ];
     };
   };
 }
