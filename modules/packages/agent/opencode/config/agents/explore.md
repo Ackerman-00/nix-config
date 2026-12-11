@@ -1,6 +1,6 @@
 ---
 description: "#Explore"
-model: opencode/beam-free#max
+model: opencode/mimo-v2.6-flash-free
 mode: subagent
 permissions:
   - action: openchamber_render

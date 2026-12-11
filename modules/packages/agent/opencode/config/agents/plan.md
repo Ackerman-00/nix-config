@@ -1,6 +1,6 @@
 ---
 description: "#Plan"
-model: opencode/minimax-m3.1-flash-free#max
+model: opencode/deepseek-v4.1-flash-free
 mode: primary
 permissions:
   - action: "*"

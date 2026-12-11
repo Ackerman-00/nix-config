@@ -6,20 +6,21 @@
   "auto": {
     "enabled": true,
     "models": [
-      "opencode/glm-5.3-flash-free",
+      "opencode/muse-ember-1.1-free",
       "opencode/deepseek-v4.1-flash-free"
     ],
     "pool": [
+      "opencode/muse-ember-1.1-free",
       "opencode/deepseek-v4.1-flash-free",
-      "opencode/glm-5.3-flash-free",
-      "opencode/minimax-m3.1-flash-free",
-      "opencode/longcat-2.5-preview-free",
       "opencode/mimo-v2.6-flash-free",
-      "opencode/beam-free",
+      "opencode/nemotron-3.5-super-vl-free",
+      "opencode/flint-v1.1-free",
       "opencode/big-pickle",
-      "opencode/nemotron-3-ultra-free",
       "opencode/nemotron-3.5-lightning-free",
-      "opencode/nemotron-3.5-super-vl-free"
+      "opencode/iceman-free",
+      "opencode/seaglass-alpha-free",
+      "opencode/hy4-flash-free",
+      "opencode/subq-savant-1.4-free"
     ],
     "max_rounds": 2,
     "cooldown_seconds": 45,
@@ -30,25 +31,26 @@
   "writer": {
     "model": "opencode/deepseek-v4.1-flash-free",
     "agent": "writer",
-    "fallback": ["opencode/minimax-m3.1-flash-free"]
+    "fallback": ["opencode/mimo-v2.6-flash-free"]
   },
   "reviewers": [
-    { "model": "opencode/glm-5.3-flash-free" },
+    { "model": "opencode/muse-ember-1.1-free" },
+    { "model": "opencode/deepseek-v4.1-flash-free" },
     { "model": "opencode/mimo-v2.6-flash-free" },
-    { "model": "opencode/minimax-m3.1-flash-free" },
-    { "model": "opencode/longcat-2.5-preview-free" },
-    { "model": "opencode/beam-free" }
+    { "model": "opencode/big-pickle" },
+    { "model": "opencode/nemotron-3.5-super-vl-free" }
   ],
   "pool": [
+    "opencode/muse-ember-1.1-free",
     "opencode/deepseek-v4.1-flash-free",
-    "opencode/glm-5.3-flash-free",
-    "opencode/minimax-m3.1-flash-free",
-    "opencode/longcat-2.5-preview-free",
     "opencode/mimo-v2.6-flash-free",
-    "opencode/beam-free",
+    "opencode/nemotron-3.5-super-vl-free",
+    "opencode/flint-v1.1-free",
     "opencode/big-pickle",
-    "opencode/nemotron-3-ultra-free",
     "opencode/nemotron-3.5-lightning-free",
-    "opencode/nemotron-3.5-super-vl-free"
+    "opencode/iceman-free",
+    "opencode/seaglass-alpha-free",
+    "opencode/hy4-flash-free",
+    "opencode/subq-savant-1.4-free"
   ]
 }

@@ -1,6 +1,6 @@
 ---
 description: "#Advisor"
-model: opencode/longcat-2.5-preview-free
+model: opencode/deepseek-v4.1-flash-free
 mode: subagent
 permissions:
   - action: edit

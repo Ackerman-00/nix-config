@@ -220,7 +220,7 @@ export default {
     }
 
     const panel = auto.models ?? [
-      "opencode/glm-5.3-flash-free",
+      "opencode/muse-ember-1.1-free",
       "opencode/deepseek-v4.1-flash-free",
     ]
     const pool = auto.pool ?? config.pool ?? panel

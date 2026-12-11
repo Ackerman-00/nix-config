@@ -1,6 +1,6 @@
 ---
 description: "#Build"
-model: opencode/minimax-m3.1-flash-free#max
+model: opencode/muse-ember-1.1-free
 mode: all
 ---
 
