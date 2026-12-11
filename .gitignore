@@ -4,3 +4,9 @@ hardware-configuration.nix
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Nix build results and direnv state
+result
+result-*
+.direnv/
+*.hm-backup

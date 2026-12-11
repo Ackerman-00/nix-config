@@ -126,6 +126,7 @@ pkgs.stdenv.mkDerivation {
 
     mkdir -p $out/bin $out/opt/omnirush $out/share
     cp -r opt/omnirush/. $out/opt/omnirush/
+    rm -f $out/opt/omnirush/chrome-sandbox
     cp -r usr/share/icons $out/share/
 
     find $out/opt/omnirush -type f -perm -u+x -print0 | while IFS= read -r -d "" f; do

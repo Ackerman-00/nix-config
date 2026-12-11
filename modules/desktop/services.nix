@@ -5,7 +5,7 @@
     udisks2.enable = true;
     fwupd.enable = true;
     power-profiles-daemon.enable = true;
-    upower.enable = false;
+    upower.enable = true;
     gnome.gnome-keyring.enable = true;
     gnome.localsearch.enable = false;
     speechd.enable = false;

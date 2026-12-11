@@ -14,13 +14,6 @@ in
   };
 
   config = lib.mkIf config.my.helium.enable {
-    programs.chromium = {
-      enable = true;
-      extensions = [
-        "ghmbeldphafepmbegfdlkpapadhbakde"
-      ];
-    };
-
     environment = {
       systemPackages = [ helium ];
 

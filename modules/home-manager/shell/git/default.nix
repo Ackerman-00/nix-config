@@ -5,8 +5,8 @@
     package = pkgs.git.override { withLibsecret = true; };
 
     settings = {
-      user.name = "Qᴜɪᴇᴛᴄʀᴀꜰᴛ";
-      user.email = "mdzunaid384@gmail.com";
+      user.name = "Ackerman-00";
+      user.email = "Ackerman-00@users.noreply.github.com";
       credential.helper = "libsecret";
       push.autoSetupRemote = true;
       init.defaultBranch = "main";

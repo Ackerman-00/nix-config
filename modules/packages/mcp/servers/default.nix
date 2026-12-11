@@ -7,7 +7,7 @@
 }:
 let
   version = "0.8.3";
-  playwrightMcpVersion = "0.0.83";
+  playwrightMcpVersion = "0.0.87";
   mcp-youtube-transcript = pkgs.python3Packages.buildPythonApplication {
     pname = "mcp-youtube-transcript";
     inherit version;

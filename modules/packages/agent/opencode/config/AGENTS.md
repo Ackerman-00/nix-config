@@ -326,8 +326,9 @@ this stack lives in `~/Documents/HyprFrames` (start at its `AGENTS.md`).
   *designed* (thumbnail, title card, overlay) is HyperFrames' job — render it with
   `npx hyperframes snapshot` and no model at all.
 - Docker is intentionally absent. Do not propose a container-based media backend.
-- Chromium is at `/usr/bin/chromium`; the CLI uses its own cached
-  `chrome-headless-shell` under `~/.cache/hyperframes/chrome/`.
+- There is no stock Chromium installed (Helium is the Chromium fork); the CLI
+  uses its own cached `chrome-headless-shell` under
+  `~/.cache/hyperframes/chrome/`.
 
 **Starter template**: `~/.local/share/hyperframes/modal-template` — a complete
 project to copy when authoring a composition from scratch. It is `uv`-managed

@@ -88,6 +88,7 @@ pkgs.stdenv.mkDerivation {
     mkdir -p $out/bin $out/opt/openchamber
 
     cp -r $src/. $out/opt/openchamber/
+    rm -f $out/opt/openchamber/chrome-sandbox
     chmod u+w $out/opt/openchamber/openchamber $out/opt/openchamber/chrome_crashpad_handler
 
     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
@@ -105,7 +106,6 @@ pkgs.stdenv.mkDerivation {
   preFixup = ''
     gappsWrapperArgs+=(
       --prefix LD_LIBRARY_PATH : ${rpath}
-      --add-flags "--no-sandbox"
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"
     )
   '';

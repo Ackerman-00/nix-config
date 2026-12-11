@@ -52,7 +52,6 @@
     initContent = ''
       export PATH="${config.home.homeDirectory}/.opencode/bin:$PATH"
       unsetopt nomatch
-      export XDG_DATA_DIRS="$XDG_DATA_DIRS:/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share"
       setopt HIST_REDUCE_BLANKS INC_APPEND_HISTORY
 
       if [[ $- == *i* && -z "$_FASTFETCH_INITIAL_RUN" ]]; then

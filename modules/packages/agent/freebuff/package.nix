@@ -112,6 +112,7 @@ pkgs.stdenv.mkDerivation {
 
     mkdir -p $out/bin $out/opt/Freebuff $out/share
     cp -r opt/Freebuff/. $out/opt/Freebuff/
+    rm -f $out/opt/Freebuff/chrome-sandbox
     cp -r usr/share/icons $out/share/
 
     find $out/opt/Freebuff -type f -perm -u+x -print0 | while IFS= read -r -d "" f; do

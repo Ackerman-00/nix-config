@@ -95,6 +95,7 @@ pkgs.stdenv.mkDerivation {
     mkdir -p $out/bin $out/opt/concat
 
     cp -r opt/concat/. $out/opt/concat/
+    rm -f $out/opt/concat/chrome-sandbox
 
     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
       $out/opt/concat/concat

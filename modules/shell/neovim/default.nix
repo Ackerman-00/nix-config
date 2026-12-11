@@ -10,9 +10,6 @@ let
     LazyVim
     blink-cmp
     bufferline-nvim
-    cmp-buffer
-    cmp-nvim-lsp
-    cmp-path
     conform-nvim
     dressing-nvim
     flash-nvim
@@ -42,8 +39,6 @@ let
     persistence-nvim
     plenary-nvim
     snacks-nvim
-    telescope-nvim
-    telescope-fzf-native-nvim
     todo-comments-nvim
     tokyonight-nvim
     trouble-nvim
@@ -132,14 +127,11 @@ in
       marksman
       nil
       prettier
-      prettierd
       stylua
       tree-sitter
       zls
       basedpyright
-      pyright
       ruff
-      ty
       python3Packages.debugpy
     ];
 

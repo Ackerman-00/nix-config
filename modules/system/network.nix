@@ -21,6 +21,7 @@
     networking = {
       hostName = "quietcraft";
       networkmanager.enable = true;
+      firewall.enable = true;
     };
 
     services.cloudflare-warp = {
