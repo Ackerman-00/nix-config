@@ -101,6 +101,14 @@ for pat in "^result$" "^result-\*$" "^\.direnv/$"; do
 done
 [ "$FAIL" -eq 0 ] && ok "gitignore covers result symlinks and .direnv"
 
+echo "== scheduler continuous-improvement loop =="
+grep -q "Continuous improvement pass (mandatory" .github/workflows/opencode-schedule.yml \
+  && ok "prompt mandates the improvement pass" || fail "prompt missing the continuous improvement pass"
+grep -q "superpowers plugin" .github/workflows/opencode-schedule.yml \
+  && ok "prompt audits the superpowers pin every run" || fail "prompt does not audit the superpowers pin"
+grep -qE '\^improve:' tools/verify-nix-config.sh \
+  && ok "verify requires improve/why/skills/smoke relay lines" || fail "verify does not require improvement relay lines"
+
 if [ "$FAIL" -ne 0 ]; then
   echo "FRESH-INSTALL CHECK FAILED"
   exit 1
