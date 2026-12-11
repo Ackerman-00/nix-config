@@ -66,4 +66,11 @@ Every module is gated by `my.<name>.enable` and defaults to on, except
 nix flake check
 nix fmt $(git ls-files '*.nix')
 nix flake update          # bump every input
+bash tools/check-nixos-release.sh   # live: newest stable release vs this flake's input
 ```
+
+The nixpkgs input floats on `nixos-unstable`; nothing release-specific is
+hardcoded except `stateVersion` (the first-install release, which never
+changes). When a new stable release lands, read its release-notes
+incompatibilities and cross-check this repo before updating — see
+"Release tracking" in AGENTS.md.

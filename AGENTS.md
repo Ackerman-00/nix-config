@@ -67,6 +67,15 @@ This repo is a loop: maintain, verify, improve, re-verify, relay. The improvemen
 - Improve the machinery too: prompt, this file, the workflow and `tools/` wherever they misled the run. A flaw found is fixed forward in the same run, not deferred.
 - Land at least one real improvement per run, or record `improve: 0 - <what you hunted, with commands, and why nothing qualified>`. The relay must also carry `why: <subject> - source: <url or commit>` tying the improvement to a live source. `tools/verify-nix-config.sh` fails a relay missing `improve:`/`why:`/`skills:`/`smoke:` lines, so a run that only treads water does not pass.
 
+## Release tracking
+
+Nothing about the current NixOS release is hardcoded except `system.stateVersion`, which records the first-install release and **never changes** (`26.11` in `hosts/quietcraft/default.nix` and `home.nix` stays forever, even on 27.05+).
+
+- The nixpkgs input floats on `nixos-unstable`. Never pin a nixpkgs rev or an old release branch (`nixos-26.11`, …) in `flake.nix`.
+- Every run, live: `bash tools/check-nixos-release.sh` probes `channels.nixos.org` for the newest stable release (candidates derived from `stateVersion`: 11 → next year's 05, 05 → same year's 11; an unreleased channel is 404). It fails on a stale pinned branch, a pinned rev, or a future `stateVersion`. Do not trust endoflife.date for the newest release (it lagged 26.11 by a week on 2026-12-11) and do not use unauthenticated GitHub branch listings (rate-limited) - the channel probe is authoritative.
+- New-release protocol: when the check shows the newest stable is newer than what the locked nixpkgs predates (locked `lastModified` in `flake.lock` is 2026-10-30, i.e. pre-26.11 - treat the next update as a 26.11 migration), fetch `nixos/doc/manual/release-notes/rl-<YYMM>.section.md` from raw.githubusercontent.com, read Backward Incompatibilities in full, cross-check every option and package this repo uses, fix breakages, and only then `nix flake update` + switch. Verified 2026-12-11 for 26.11: scripted stage 1 removed, `checkReversePath` defaults loose, `security.unprivilegedUsernsClone` removed - none used here.
+- Tomorrow-example: if 27.05 releases, the check probes `nixos-27.05` → 200, reports it as latest, and the run follows the protocol against the 27.05 notes before updating. `stateVersion` stays `26.11`.
+
 ## Package updates
 
 - Order each run: `nix flake update` (no sudo), then update personal packages, then verify.

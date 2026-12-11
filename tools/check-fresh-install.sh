@@ -25,6 +25,16 @@ if feeds:
 sys.exit(1 if missing else 0)
 PY
 
+echo "== nixpkgs input not pinned to a rev (release freshness is live-checked separately) =="
+python3 - <<'PY' || FAIL=1
+import json, re, sys
+ref = json.load(open("flake.lock"))["nodes"]["nixpkgs"].get("original", {}).get("ref", "")
+if re.fullmatch(r"[0-9a-f]{40}", ref or ""):
+    print(f"FAIL nixpkgs pinned to rev {ref} - float on nixos-unstable or the newest stable branch")
+    sys.exit(1)
+print(f"OK   nixpkgs input ref: {ref} (run tools/check-nixos-release.sh live for staleness)")
+PY
+
 echo "== docker refs float (latest/unstable only, never pinned) =="
 if grep -rnE "(nixos/nix|nixpkgs/nix[a-z-]*):[0-9]|@sha256:" .github/workflows/ AGENTS.md tools/check-workflows.sh tools/check-owner-hardware.sh tools/check-skills.sh tools/ci-image.nix 2>/dev/null; then
   fail "pinned docker image ref found - use a floating latest/unstable tag"
