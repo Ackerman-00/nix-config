@@ -4,9 +4,11 @@
     enable = true;
     passwordlessSyncUsers = [ "ackerman" ];
     settings = {
-      cursor.size = 24;
-      cursor.theme = "Bibata-Modern-Classic";
-      cursor.path = "${pkgs.bibata-cursors}/share/icons";
+      cursor = {
+        size = 24;
+        theme = "Bibata-Modern-Classic";
+        path = "${pkgs.bibata-cursors}/share/icons";
+      };
       keyboard.layout = "us";
       user.default = "ackerman";
     };

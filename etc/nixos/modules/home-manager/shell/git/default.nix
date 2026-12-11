@@ -10,7 +10,10 @@
       credential.helper = "libsecret";
       push.autoSetupRemote = true;
       init.defaultBranch = "main";
-      safe.directory = [ "/etc/nixos" "${config.home.homeDirectory}/nix-config" ];
+      safe.directory = [
+        "/etc/nixos"
+        "${config.home.homeDirectory}/nix-config"
+      ];
     };
   };
 }
