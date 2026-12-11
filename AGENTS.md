@@ -44,6 +44,20 @@ NixOS flake for host `quietcraft`. Hardware: AMD Ryzen 5 5600G, Vega 7 iGPU, AMD
 - If it fails: read the error, fix, retry. After 5 failures run `git checkout -- .` and write `status: failed`.
 - Save the working docker image name and flags as a `docker:` line in `.opencode-relay.md` and reuse it next run.
 
+## Sudden-install readiness
+
+A fresh minimal NixOS install followed by this config must work without manual rescue. `bash tools/check-fresh-install.sh` encodes the static invariants (lock covers inputs, floating docker refs, live model pins in every opencode config copy, explicit firewall/upower, electron sandbox policy, telemetry off, no personal email, gitignore coverage) - it runs in the verify step, so a failure fails the run.
+
+Every run, in the container:
+
+- Pre-switch: `bash tools/check-fresh-install.sh`, `bash tools/check-workflows.sh` (before any push touching workflows), and `bash tools/check-kernel-blacklist.sh` after any kernel or blacklist change. Fix every FAIL; never weaken a check to pass.
+- Mutable `file+https` feed inputs (concat-manifest, omnirush-feed, freebuff-feed, hyperframes-npm, neurakeep-npm, kokoro/torch/transformers-pypi) rehash when the feed moves: `nix flake update <feed>` and the switch must be minutes apart, or the switch fails on narHash mismatch.
+- If switch stops at `Checking switch inhibitors` (systemd version changed): do not loop, do not force `NIXOS_NO_CHECK=1`. Run `sudo nixos-rebuild boot`, record `reboot-required:` in the relay, and continue - the owner's next `nh os boot` + reboot applies it. CI containers always switch fresh, so CI passing never proves the owner's `nh os switch` path.
+- Activation reaches the network (skills refresh from upstream HEADs, kokoro/torch pip venv, neurakeep npm): a fresh install with no network fails activation, not evaluation. Report it as such; never claim offline readiness.
+- Post-switch smoke (record `smoke:` lines in the relay): `systemctl is-system-running`; firewall, cloudflare-warp, upower, greetd active; no unexpected listeners (`ss -tulnp` vs the no-open-ports assertion); `opencode --version`; `nvim --headless "+qa"`; `helium --version`; rendered `~/.config/opencode/opencode.json` parses; both skill trees non-empty; kokoro venv imports; Electron apps (openchamber, freebuff, omnirush, concat) launch under `xvfb-run` with no `setuid_sandbox_host` FATAL (userns sandbox fallback - a FATAL means the chrome-sandbox removal regressed).
+- Model pins live in five places (repo `opencode.json`, `tools/model-rank.txt`, global agents, `review-loop.json`, `review-panel.js` fallback): sync all of them to the cascade output whenever the script announces new/retired ids.
+- Docker refs float only: `nixos/nix:latest` for the builder, `nixpkgs/nix-unstable:latest-x86_64-linux` if an unstable Nix builder is ever needed. `nixos/nix` has no unstable tag; `nixpkgs/nix-unstable:latest` is stale. Never pin a version or digest, and pull fresh every run.
+
 ## Package updates
 
 - Order each run: `nix flake update` (no sudo), then update personal packages, then verify.

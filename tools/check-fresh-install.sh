@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# check-fresh-install.sh - static invariants for a sudden minimal-NixOS install.
+# Pure bash + python3, no nix: safe to run in CI, in the docker container, or on any host.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
+FAIL=0
+fail() { echo "FAIL $1"; FAIL=1; }
+ok() { echo "OK   $1"; }
+
+echo "== flake.lock covers declared inputs =="
+python3 - <<'PY' || FAIL=1
+import json, re, sys
+src = open("flake.nix").read()
+block = src.split("inputs = {", 1)[1].split("\n  outputs", 1)[0]
+declared = sorted(set(re.findall(r"^\s{4}([a-z][a-z0-9-]*)\s*(?:=|\.url)", block, re.M)))
+locked = set(json.load(open("flake.lock"))["nodes"])
+missing = [d for d in declared if d not in locked]
+for d in missing:
+    print(f"FAIL input '{d}' declared in flake.nix but missing from flake.lock - run nix flake update {d}")
+feeds = sorted(set(re.findall(r"file\+https://[^\"]+", block)))
+if feeds:
+    print("INFO mutable file+https feed inputs (re-lock right before switching):")
+    for f in feeds:
+        print(f"INFO   {f}")
+sys.exit(1 if missing else 0)
+PY
+
+echo "== docker refs float (latest/unstable only, never pinned) =="
+if grep -rnE "(nixos/nix|nixpkgs/nix[a-z-]*):[0-9]|@sha256:" .github/workflows/ AGENTS.md tools/check-workflows.sh tools/check-owner-hardware.sh tools/check-skills.sh tools/ci-image.nix 2>/dev/null; then
+  fail "pinned docker image ref found - use a floating latest/unstable tag"
+else
+  ok "no pinned docker refs"
+fi
+grep -q "nixos/nix:latest" .github/workflows/opencode-schedule.yml \
+  && ok "scheduler prompt pulls nixos/nix:latest floating" \
+  || fail "scheduler prompt does not reference nixos/nix:latest"
+
+echo "== global opencode model pins are live =="
+python3 - <<'PY' || FAIL=1
+import glob, json, re, sys
+rank = set()
+for line in open("tools/model-rank.txt"):
+    line = line.split("#", 1)[0].strip()
+    if line:
+        rank.add(line)
+found = {}
+for path in glob.glob("modules/packages/agent/opencode/config/agents/*.md"):
+    for m in re.finditer(r"^model:\s*opencode/([a-z0-9._-]+)", open(path).read(), re.M):
+        found.setdefault(m.group(1), []).append(path)
+def walk(x, path):
+    if isinstance(x, str):
+        for m in re.finditer(r"opencode/([a-z0-9._-]+)", x):
+            found.setdefault(m.group(1), []).append(path)
+    elif isinstance(x, list):
+        for v in x: walk(v, path)
+    elif isinstance(x, dict):
+        for v in x.values(): walk(v, path)
+walk(json.load(open("modules/packages/agent/opencode/config/review-loop.json")), "review-loop.json")
+for m in re.finditer(r'"opencode/([a-z0-9._-]+)"', open("modules/packages/agent/opencode/config/plugins/review-panel.js").read()):
+    found.setdefault(m.group(1), []).append("review-panel.js")
+bad = {k: v for k, v in found.items() if k not in rank}
+for k, where in bad.items():
+    print(f"FAIL model '{k}' not in tools/model-rank.txt (retired/vetoed?): {sorted(set(where))}")
+print(f"OK   {len(found)} model ids pinned, all live" if not bad else f"FAIL {len(bad)} stale model id(s)")
+sys.exit(1 if bad else 0)
+PY
+
+echo "== electron sandbox policy =="
+if grep -rn -- --no-sandbox modules/packages/agent/openchamber/package.nix modules/packages/agent/freebuff/package.nix modules/packages/agent/omnirush/package.nix modules/packages/media/concat/package.nix 2>/dev/null; then
+  fail "an Electron package passes --no-sandbox (sandbox fully off) - remove chrome-sandbox instead"
+else
+  ok "no --no-sandbox in Electron packages"
+fi
+for p in modules/packages/agent/openchamber/package.nix modules/packages/agent/freebuff/package.nix modules/packages/agent/omnirush/package.nix modules/packages/media/concat/package.nix; do
+  grep -q "rm -f .*chrome-sandbox" "$p" \
+    && ok "$p removes chrome-sandbox (userns sandbox fallback)" \
+    || fail "$p does not remove chrome-sandbox"
+done
+
+echo "== telemetry off =="
+grep -q "POSTHOG_API_KEY\|posthog" modules/packages/media/hyperframes/overrides/media-use/scripts/lib/telemetry.mjs \
+  && fail "media-use telemetry still phones PostHog" \
+  || ok "media-use telemetry is a no-op stub"
+
+echo "== explicit firewall + upower (Noctalia battery) =="
+grep -q "firewall.enable = true" modules/system/network.nix \
+  && ok "firewall explicitly enabled" || fail "networking.firewall.enable not set explicitly"
+grep -q "upower.enable = true" modules/desktop/services.nix \
+  && ok "upower enabled (Noctalia battery)" || fail "services.upower not enabled - Noctalia battery feature dead"
+
+echo "== no personal email in git config =="
+if grep -nE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}" modules/home-manager/shell/git/default.nix | grep -v "users.noreply.github.com"; then
+  fail "personal email in HM git config (public repo) - use the noreply address"
+else
+  ok "only the noreply address in git config"
+fi
+
+echo "== gitignore covers nix artifacts =="
+for pat in "^result$" "^result-\*$" "^\.direnv/$"; do
+  grep -qE "$pat" .gitignore || fail ".gitignore missing pattern: $pat"
+done
+[ "$FAIL" -eq 0 ] && ok "gitignore covers result symlinks and .direnv"
+
+if [ "$FAIL" -ne 0 ]; then
+  echo "FRESH-INSTALL CHECK FAILED"
+  exit 1
+fi
+echo "FRESH-INSTALL CHECK PASSED"

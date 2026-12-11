@@ -128,9 +128,19 @@
           craft-launcher = pkgs.callPackage ./modules/packages/media/craft-launcher/package.nix { };
           helium = pkgs.callPackage ./modules/browsers/helium/package.nix { };
           openchamber = pkgs.callPackage ./modules/packages/agent/openchamber/package.nix { };
+          freebuff = pkgs.callPackage ./modules/packages/agent/freebuff/package.nix {
+            freebuffFeed = inputs.freebuff-feed;
+          };
+          omnirush = pkgs.callPackage ./modules/packages/agent/omnirush/package.nix {
+            omnirushFeed = inputs.omnirush-feed;
+          };
+          concat = pkgs.callPackage ./modules/packages/media/concat/package.nix {
+            concatManifest = inputs.concat-manifest;
+          };
           update-user-apps = pkgs.writeShellApplication {
             name = "update-user-apps";
             runtimeInputs = [
+              pkgs.nix
               pkgs.nix-update
               pkgs.git
             ];
@@ -140,6 +150,7 @@
               nix-update --flake craft-launcher
               nix-update --flake helium
               nix-update --flake openchamber
+              nix flake update freebuff-feed omnirush-feed concat-manifest hyperframes-npm neurakeep-npm kokoro-pypi torch-pypi transformers-pypi
             '';
           };
           hyperframes-skills = pkgs.callPackage ./modules/packages/media/hyperframes/skills.nix {

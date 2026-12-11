@@ -13,3 +13,4 @@ echo "PASS: relay run_id, status, verified and docker line"
 bash tools/load-runner-modules.sh --check
 bash tools/check-owner-hardware.sh
 bash tools/check-skills.sh
+bash tools/check-fresh-install.sh
