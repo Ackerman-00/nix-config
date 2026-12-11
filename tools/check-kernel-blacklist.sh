@@ -2,7 +2,7 @@
 # check-kernel-blacklist.sh - a blacklisted module that the kernel stopped
 # building is a silent no-op. Fail loudly so the list keeps matching the kernel.
 set -euo pipefail
-cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
+cd "$(dirname "${BASH_SOURCE[0]}")/../etc/nixos" || exit 2
 
 cfg=nixosConfigurations.quietcraft.config
 

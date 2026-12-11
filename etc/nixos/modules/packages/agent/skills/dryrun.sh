@@ -3,7 +3,7 @@
 # --fresh: recopy the live trees
 set -euo pipefail
 
-root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../../.." && pwd)
 export PATH="/nix/var/nix/profiles/default/bin:$PATH"
 
 fresh=0
@@ -19,12 +19,12 @@ done
 
 nix_cmd=(nix --extra-experimental-features 'nix-command flakes' --accept-flake-config)
 
-store=$("${nix_cmd[@]}" build --no-link --print-out-paths "$root#agent-skills" | tail -1)
+store=$("${nix_cmd[@]}" build --no-link --print-out-paths "$root/etc/nixos#agent-skills" | tail -1)
 
 # Exclusions from the flake
 excluded=$("${nix_cmd[@]}" eval --raw \
   --apply 'xs: builtins.concatStringsSep " " xs' \
-  "$root#nixosConfigurations.quietcraft.config.my.skills.excluded")
+  "$root/etc/nixos#nixosConfigurations.quietcraft.config.my.skills.excluded")
 
 work=${DRYRUN_WORK:-/tmp/opencode/dryrun.work}
 today=$(date -u +%Y-%m-%d)
@@ -52,4 +52,4 @@ export SKILLS_RESTORE=1
 export SKILLS_DRY_RUN="${SKILLS_DRY_RUN:-0}"
 export SKILLS_DEADLINE="${SKILLS_DEADLINE:-1200}"
 
-node "$root/modules/packages/agent/skills/refresh.mjs"
+node "$root/etc/nixos/modules/packages/agent/skills/refresh.mjs"

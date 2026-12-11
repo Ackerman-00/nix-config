@@ -4,12 +4,12 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 
-state_version=$(grep -oE 'stateVersion = "[0-9]+\.[0-9]+"' hosts/quietcraft/default.nix | head -n 1 | grep -oE '[0-9]+\.[0-9]+')
+state_version=$(grep -oE 'stateVersion = "[0-9]+\.[0-9]+"' etc/nixos/hosts/quietcraft/default.nix | head -n 1 | grep -oE '[0-9]+\.[0-9]+')
 [ -n "$state_version" ] || { echo "FAIL could not read system.stateVersion"; exit 1; }
 
 read -r input_ref locked_date <<<"$(python3 - <<'PY'
 import datetime, json
-n = json.load(open("flake.lock"))["nodes"]["nixpkgs"]
+n = json.load(open("etc/nixos/flake.lock"))["nodes"]["nixpkgs"]
 orig = n.get("original", {})
 ref = orig.get("ref") or orig.get("url") or "?"
 date = datetime.datetime.fromtimestamp(n["locked"]["lastModified"], datetime.timezone.utc).date()

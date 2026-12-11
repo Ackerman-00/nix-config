@@ -246,13 +246,13 @@ placed in the right directory is found by both.
 
 | What | Path | Owner |
 |---|---|---|
-| Global instructions | `~/.config/opencode/AGENTS.md` | flake: `modules/packages/agent/opencode/config/AGENTS.md` |
-| Global subagents | `~/.config/opencode/agents/*.md` | flake: `modules/packages/agent/opencode/config/agents/` |
-| OpenCode plugins | `~/.config/opencode/plugins/*.js` | flake: `modules/packages/agent/opencode/config/plugins/` |
-| Slash commands | `~/.config/opencode/commands/*.md` | flake: `modules/packages/agent/opencode/config/commands/` |
-| OpenCode config | `~/.config/opencode/opencode.json` | flake: rendered by `modules/packages/agent/opencode/config.nix` |
+| Global instructions | `~/.config/opencode/AGENTS.md` | flake: `etc/nixos/modules/packages/agent/opencode/config/AGENTS.md` |
+| Global subagents | `~/.config/opencode/agents/*.md` | flake: `etc/nixos/modules/packages/agent/opencode/config/agents/` |
+| OpenCode plugins | `~/.config/opencode/plugins/*.js` | flake: `etc/nixos/modules/packages/agent/opencode/config/plugins/` |
+| Slash commands | `~/.config/opencode/commands/*.md` | flake: `etc/nixos/modules/packages/agent/opencode/config/commands/` |
+| OpenCode config | `~/.config/opencode/opencode.json` | flake: rendered by `etc/nixos/modules/packages/agent/opencode/config.nix` |
 | MCP registry | `my.mcp.servers` in the flake | rendered into `opencode.json` |
-| Skills (shared) | `~/.agents/skills/` + `~/.config/opencode/skills/` | flake: `modules/packages/agent/skills/` |
+| Skills (shared) | `~/.agents/skills/` + `~/.config/opencode/skills/` | flake: `etc/nixos/modules/packages/agent/skills/` |
 | NeuraKeep | `~/.local/share/neurakeep/` | npm runtime, installed by the flake activation |
 
 - The skills subsystem refreshes every skill with an upstream from that upstream on
