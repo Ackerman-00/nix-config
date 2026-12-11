@@ -6,11 +6,11 @@
 
 let
   pname = "helium";
-  version = "0.20.3.1";
+  version = "0.23.1.1";
 
   url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64_linux.tar.xz";
 
-  hash = "sha256-N1nqTpW/TvSgpkd+PXNXaw8DkG8ugDVydb/Gysr7X6w=";
+  hash = "sha256-LCA5bPq+nVVFA/bHVLfWRuAV2fJgeAsJVl79h2xsV50=";
 
   src = fetchurl { inherit url hash; };
 
