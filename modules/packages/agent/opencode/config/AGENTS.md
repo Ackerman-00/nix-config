@@ -10,7 +10,9 @@ If a project AGENTS.md exists, it wins on project-specific details
 - NEVER suggest or use NVIDIA/CUDA/OptiX/NVENC/Intel QSV.
 - Do not assume GPU compute (HIP/ROCm) works on Vega 7. AMD supports gfx908 only
   as Instinct MI100; there is no consumer Radeon ROCm target. Verify first, else use CPU.
-- System: NixOS, managed declaratively by the flake at `~/nix-config`
+- System: NixOS, managed declaratively by the flake cloned directly into
+  `/etc/nixos` (the checkout is the system config; `hardware-configuration.nix`
+  at its root is untracked and per-machine)
   (NixOS output `quietcraft`, hostname `quietcraft`). The host may still be
   Debian during the transition — run `cat /etc/os-release` before assuming.
   Never assume Debian/Ubuntu/Arch/Void/Gentoo. No apt, dnf, pacman, yay, xbps
@@ -88,7 +90,7 @@ When asking: 1-3 short questions max, with your recommended default.
 
 ## 8. Packaging and system changes (NixOS, declarative only)
 General:
-- The flake at `~/nix-config` is the single source of truth for this machine.
+- The flake at `/etc/nixos` (this repo, cloned directly there) is the single source of truth for this machine.
   All system-level changes go there and land through `nixos-rebuild`. Never make
   imperative changes to `/etc`, `/boot`, the bootloader, or the kernel config.
 - Never install, remove, or upgrade system packages outside the flake without asking.
@@ -179,7 +181,7 @@ General:
 ## 15. Mined lessons (from transcript mining, Sept 2026)
 - NEVER compile/build on the local machine. Compilation happens in CI (GitHub Actions) or not at all.
   The owner has repeatedly told agents "don't compile in my pc" across multiple sessions.
-- All system-level changes go in the `~/nix-config` flake (declarative Nix). Never imperative
+- All system-level changes go in the `/etc/nixos` flake (declarative Nix). Never imperative
   system changes. The owner wants configs reproducible across machines.
 - Web search discipline: always search for "2026 latest" before answering version/API questions.
   The owner has repeatedly corrected agents for guessing instead of searching.

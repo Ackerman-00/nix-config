@@ -7,20 +7,21 @@ Host `quietcraft` · user `ackerman` · stateVersion `26.11`
 
 ## Install
 
-One checkout, one canonical path: the repo lives in `~/nix-config` and
-`/etc/nixos` is a symlink to it, so `nixos-rebuild`/`nh` defaults and the
-absolute `local-hardware` input path all resolve to the same tree. Never
-keep two copies in sync.
+The config is cloned directly into `/etc/nixos` — the checkout *is* the
+system configuration, so `nixos-rebuild`/`nh` defaults and the absolute
+`local-hardware` input path all resolve in place. No second copy and no
+symlink (Nix mishandles flake paths reached through symlinked directories).
 
 ```sh
 nix-shell -p git --extra-experimental-features 'nix-command flakes'
 
-git clone https://github.com/Ackerman-00/nix-config ~/nix-config
-
-# the installer's hardware config stays at the repo root, untracked
-sudo cp /etc/nixos/hardware-configuration.nix ~/nix-config/
+# keep the installer's hardware config aside: it is machine-specific
+# (partition UUIDs differ per install) and is never committed
+sudo mv /etc/nixos/hardware-configuration.nix /tmp/hardware-configuration.nix
 sudo rm -rf /etc/nixos
-sudo ln -s /home/ackerman/nix-config /etc/nixos
+
+sudo git clone https://github.com/Ackerman-00/nix-config /etc/nixos
+sudo mv /tmp/hardware-configuration.nix /etc/nixos/hardware-configuration.nix
 
 sudo nix --extra-experimental-features 'nix-command flakes' \
   --option accept-flake-config true flake update local-hardware --flake /etc/nixos
@@ -32,11 +33,14 @@ sudo nixos-rebuild switch --flake /etc/nixos#quietcraft \
 sudo passwd ackerman
 ```
 
-`hardware-configuration.nix` sits at the repo root, untracked (gitignored).
+`hardware-configuration.nix` sits at the repo root, untracked (gitignored):
+regenerate it on the target machine (`nixos-generate-config`) whenever the
+partition layout changes — never copy it from another install, and never
+commit the CI stub (`tools/ci-hardware.nix`) over it.
 `stateVersion` is the ISO release of the first install and never changes.
 `/etc/nixos#quietcraft` reads the committed tree, so commit before a
-rebuild. If a root-run switch rewrites `flake.lock` as root, hand it back
-with `sudo chown ackerman:users ~/nix-config/flake.lock`.
+rebuild. The tree is root-owned; edit with `sudo` (your git
+`safe.directory` for `/etc/nixos` is already set by the HM git module).
 
 ## Daily
 

@@ -35,10 +35,19 @@ if re.fullmatch(r"[0-9a-f]{40}", ref or ""):
 print(f"OK   nixpkgs input ref: {ref} (run tools/check-nixos-release.sh live for staleness)")
 hw = json.load(open("flake.lock"))["nodes"].get("local-hardware", {}).get("original", {}).get("path", "")
 if hw != "/etc/nixos/hardware-configuration.nix":
-    print(f"FAIL local-hardware input is '{hw}', not the canonical /etc/nixos path - the CI mount and owner symlink assume it")
+    print(f"FAIL local-hardware input is '{hw}', not the canonical /etc/nixos path - the CI mount and direct-clone layout assume it")
     sys.exit(1)
 print("OK   local-hardware input is the canonical /etc/nixos path")
 PY
+
+echo "== hardware-configuration.nix never tracked =="
+if git ls-files --error-unmatch hardware-configuration.nix >/dev/null 2>&1; then
+  fail "hardware-configuration.nix is tracked - it is per-machine (partition UUIDs), keep it untracked at the repo root"
+else
+  ok "hardware-configuration.nix is untracked"
+fi
+grep -qx "hardware-configuration.nix" .gitignore \
+  && ok "hardware-configuration.nix is gitignored" || fail "hardware-configuration.nix missing from .gitignore"
 
 echo "== docker refs float (latest/unstable only, never pinned) =="
 if grep -rnE "(nixos/nix|nixpkgs/nix[a-z-]*):[0-9]|@sha256:" .github/workflows/ AGENTS.md tools/check-workflows.sh tools/check-owner-hardware.sh tools/check-skills.sh tools/ci-image.nix 2>/dev/null; then
