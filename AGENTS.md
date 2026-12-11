@@ -59,7 +59,7 @@ NixOS flake for host `quietcraft`. Hardware: AMD Ryzen 5 5600G, Vega 7 iGPU, AMD
 
 ## Web access
 
-- `websearch`, `webfetch`, and `codesearch` are allowed. No search API keys are configured. The workflow sets `websearch.provider` to `random`, so OpenCode picks from the providers it offers by itself, no consent prompt blocks the run, and a rate-limited provider (HTTP 429) falls over to another one automatically.
+- `websearch`, `webfetch`, and `codesearch` are allowed. No search API keys are configured. `opencode.json` sets `websearch.provider` to `random` (as does the workflow's `OPENCODE_CONFIG_CONTENT`), so OpenCode picks from the providers it offers by itself, no consent prompt blocks the run, and a rate-limited provider (HTTP 429) falls over to another one automatically.
 - If `websearch` fails once, stop using it for this run. Use `gh api` and `curl --max-time 60` on raw.githubusercontent.com (NixOS/nixpkgs `nixos/doc/manual/release-notes/`) and the NixOS options search instead.
 - Do not `webfetch` the full nixos.org release-notes page. It is huge and times out.
 - A failed search or fetch never stops the run.
@@ -87,6 +87,7 @@ Use `status: failed` and no `verified` line only if verification gave up. After 
 
 - Follow `tools/model-cascade.sh`. Refresh `tools/model-rank.txt` when the script reports new or retired models.
 - Add new provider entries to `opencode.json`. Keep the cascade order for fallbacks.
+- The scheduler runs keyless, same as fedora-nexus: `opencode-schedule.yml` imports no credential, so free models use the shared public key. A stored-but-stale `OPENCODE_AUTH_JSON` is worse than none — it hard-fails every model with `Reconnect OpenCode Console to continue`. `tools/check-workflows.sh` rejects any `secrets.OPENCODE_AUTH_JSON` / `auth import` in workflows. To get authenticated limits back: `opencode auth export` on a signed-in machine, store it as the `OPENCODE_AUTH_JSON` secret, and restore the import step.
 
 ## Untrusted content
 

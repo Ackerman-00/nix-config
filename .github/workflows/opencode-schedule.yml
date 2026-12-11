@@ -63,35 +63,28 @@ jobs:
           if ! command -v opencode >/dev/null 2>&1; then
             echo "official installer failed - trying npm"
             npm install -g @opencode/cli || sudo npm install -g @opencode/cli || true
+            if command -v opencode >/dev/null 2>&1; then
+              ln -sf "$(command -v opencode)" "$HOME/.opencode/bin/opencode"
+            fi
           fi
-          command -v opencode >/dev/null 2>&1 || { echo "FATAL: opencode install failed" >&2; exit 1; }
+          if ! command -v opencode >/dev/null 2>&1; then
+            echo "FATAL: opencode install failed (installer + npm exhausted)" >&2
+            exit 1
+          fi
+          command -v opencode && opencode --version
           ver="$(opencode --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)"
           case "$ver" in
+            0.*|1.*) echo "FATAL: opencode $ver is not V2 (needs >=2.x) - aborting run" >&2; exit 1 ;;
             2.*) echo "opencode version OK: $ver (V2)" ;;
-            *) echo "FATAL: need opencode 2.x, got '$ver'" >&2; exit 1 ;;
+            *) echo "FATAL: could not parse opencode version from '$ver'" >&2; exit 1 ;;
           esac
 
-      - name: Import OpenCode account credentials
-        shell: bash
-        env:
-          OPENCODE_AUTH_JSON: ${{ secrets.OPENCODE_AUTH_JSON }}
-        run: |
-          if [ -n "$OPENCODE_AUTH_JSON" ]; then
-            printf '%s\n' "$OPENCODE_AUTH_JSON" > "$RUNNER_TEMP/opencode-auth.json"
-            if opencode auth import "$RUNNER_TEMP/opencode-auth.json"; then
-              echo "OpenCode account credentials imported (authenticated run)"
-            else
-              echo "WARN: opencode auth import failed - falling back to anonymous limits"
-            fi
-          else
-            echo "OPENCODE_AUTH_JSON secret not set - running with anonymous free-tier limits"
-          fi
-
+      # keyless on purpose: no stored credential to expire.
+      # Free models use the shared public key; a stale one hard-fails with "Reconnect OpenCode Console to continue".
       - name: Run opencode
         shell: bash
         timeout-minutes: 300
         env:
-          OPENCODE_CONFIG_CONTENT: '{"agents":{"title":{"model":"opencode/mimo-v2.6-flash-free"}},"websearch":{"provider":"random"}}'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.REPO_FULL_ACCESS_TOKEN || secrets.GITHUB_TOKEN }}
           REPO_FULL_ACCESS_TOKEN: ${{ secrets.REPO_FULL_ACCESS_TOKEN }}
@@ -101,9 +94,13 @@ jobs:
           NOTES="$RUNNER_TEMP/cascade-notes.txt"
           mapfile -t CASCADE < <(bash tools/model-cascade.sh 2>"$NOTES")
           if [ "${#CASCADE[@]}" -eq 0 ]; then
-            CASCADE=(opencode/deepseek-v4.1-flash-free opencode/mimo-v2.6-flash-free)
+            mapfile -t CASCADE < <(awk 'NF && $0 !~ /^#/ {print "opencode/" $1}' tools/model-rank.txt | head -n 3)
+          fi
+          if [ "${#CASCADE[@]}" -eq 0 ]; then
+            CASCADE=(opencode/muse-ember-1.1-free opencode/deepseek-v4.1-flash-free opencode/mimo-v2.6-flash-free)
           fi
           echo "free-model cascade: ${CASCADE[*]}"
+          export OPENCODE_CONFIG_CONTENT="{\"agents\":{\"title\":{\"model\":\"${CASCADE[0]}\"}},\"websearch\":{\"provider\":\"random\"}}"
           PROMPT="$(cat <<EOF
           You maintain the NixOS flake in the current directory (host quietcraft). Run id: $RUN_ID.
           You have full permission: shell, file edits, websearch, webfetch, gh, git push. Work through the steps in order. Finish each step before the next.
@@ -138,6 +135,8 @@ jobs:
           EOF
           )"
           quota_hits=0
+          auth_hits=0
+          region_hits=0
           deadline=$(( $(date +%s) + 295 * 60 ))
           for model in "${CASCADE[@]}"; do
             left=$(( deadline - $(date +%s) ))
@@ -146,19 +145,34 @@ jobs:
             OCLOG="$RUNNER_TEMP/opencode-out.txt"
             MODEL="$model" timeout --signal=TERM --kill-after=60s "${left}s" \
               opencode run --standalone --model "$model" --agent build "$PROMPT" 2>&1 | tee "$OCLOG" || true
+            if grep -qiE 'not available in (your|this) (country|region)|unavailable in (your|this) (country|region)|not supported in (your|this) (country|region)' "$OCLOG" 2>/dev/null; then
+              echo "=== $model: not available in the runner region - skipping, no retry ==="
+              region_hits=$((region_hits + 1))
+              sleep 5
+              continue
+            fi
             if grep -qi 'free usage limit reached' "$OCLOG" 2>/dev/null; then
               echo "=== $model: OpenCode free usage limit reached - moving to the next model ==="
               quota_hits=$((quota_hits + 1))
               sleep 5
               continue
             fi
+            if grep -qi 'Reconnect OpenCode Console to continue' "$OCLOG" 2>/dev/null; then
+              echo "=== $model: server answered 'Reconnect OpenCode Console to continue' - stopping cascade, no retry ==="
+              auth_hits=$((auth_hits + 1))
+              break
+            fi
             if grep -qx "run_id: $RUN_ID" .opencode-relay.md 2>/dev/null && grep -qix "status: complete" .opencode-relay.md; then
               exit 0
             fi
             sleep 15
           done
-          if [ "$quota_hits" -ge "${#CASCADE[@]}" ] && [ "${#CASCADE[@]}" -gt 0 ]; then
+          if [ "$auth_hits" -gt 0 ]; then
+            echo "GAP: external - server answered 'Reconnect OpenCode Console to continue' on a keyless run (no stored credential); refresh the OPENCODE_AUTH_JSON secret via opencode auth export on a signed-in machine if authenticated limits are wanted"
+          elif [ "$quota_hits" -ge "${#CASCADE[@]}" ] && [ "${#CASCADE[@]}" -gt 0 ]; then
             echo "GAP: external - all free models quota-blocked (OpenCode free usage limits)"
+          elif [ "$region_hits" -gt 0 ]; then
+            echo "cascade ended: region-blocked=$region_hits of ${#CASCADE[@]} models"
           fi
           exit 1
 
