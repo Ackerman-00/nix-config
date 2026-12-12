@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "lastModified": 1797038586,
+        "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
         "type": "github"
       },
       "original": {
@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-G373eaGHsoJ4HZG3h5lAge6iny4Coi2o+lXPGy8S1Og=",
+        "narHash": "sha256-XIp9Mt10hlv4ZkO8NvG/pEMa0ZtqTpZZ4ptedl8U/PU=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -176,7 +176,7 @@
     "omnirush-feed": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-h+hFRdWHZK0/Lu7S83SLzn29fEa85J5tF0Qrjc412II=",
+        "narHash": "sha256-+KQUjw7F8YZrPxFdINXpHbMyDpMzJv7rkGOxMTzh8XI=",
         "type": "file",
         "url": "https://github.com/omnirush-ai/omnirush-gui/releases/latest/download/latest-linux.yml"
       },
@@ -208,11 +208,11 @@
     "superpowers-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1793744227,
-        "narHash": "sha256-rP5YsyGuPd9YSW/Fj3aukrq1bLuV+nwwQMK4JaZQgkI=",
+        "lastModified": 1797033615,
+        "narHash": "sha256-uAzQlxQtuWLyT1XQqm/NOSzkT5TXpQgWLH+tUWMiXSM=",
         "owner": "obra",
         "repo": "superpowers",
-        "rev": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "rev": "522986dabe61efd8bee711a6ffe30df679cf6195",
         "type": "github"
       },
       "original": {
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797021747,
-        "narHash": "sha256-O9WNB2wcMgtt6jYrRk02wNN1UUo97mkB9aXvwQe8qho=",
+        "lastModified": 1797038186,
+        "narHash": "sha256-Vo7EPxjEOyklqShMLQNAeqvixTrFlSNRoXUxuTvCWkM=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "895945363ede16d7acd6874180a924e3c9a7f746",
+        "rev": "ae24886b16f506cc4c6f4a7983d65e26105c9f3d",
         "type": "github"
       },
       "original": {
