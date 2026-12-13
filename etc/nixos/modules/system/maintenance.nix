@@ -13,6 +13,9 @@
 
   services.fstrim.enable = true;
 
+  #journal-cap: default SystemMaxUse is 10% of the filesystem
+  services.journald.settings.Journal.SystemMaxUse = "1G";
+
   system.switch.inhibitors = {
     systemd-version = config.systemd.package.version;
   };
