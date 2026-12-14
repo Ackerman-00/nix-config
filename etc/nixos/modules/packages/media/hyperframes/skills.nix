@@ -6,9 +6,10 @@
 let
   upstream = "${hyperframesSrc}/skills";
   overrides = ./overrides;
-  overrideNames = builtins.attrNames (
-    lib.filterAttrs (_: e: e == "directory") (builtins.readDir overrides)
-  );
+  local = ./local;
+  names = dir: builtins.attrNames (lib.filterAttrs (_: e: e == "directory") (builtins.readDir dir));
+  overrideNames = names overrides;
+  localNames = names local;
 in
 pkgs.runCommand "hyperframes-skills"
   {
@@ -28,6 +29,13 @@ pkgs.runCommand "hyperframes-skills"
         exit 1
       fi
       cp -r ${overrides}/$n/. "./skills/$n/"
+    done
+    for n in ${toString localNames}; do
+      if [ -e "./skills/$n" ]; then
+        echo "hyperframes-skills: local skill '$n' now exists upstream - merge it into overrides" >&2
+        exit 1
+      fi
+      cp -r ${local}/$n "./skills/$n"
     done
     find ./skills -name 'heygen*' -print -delete
     if find ./skills -name 'heygen*' -print -quit | grep -q .; then
