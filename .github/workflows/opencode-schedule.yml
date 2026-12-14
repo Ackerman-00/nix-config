@@ -46,6 +46,9 @@ jobs:
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL || true
           df -h /
 
+      - name: Refresh driver tests
+        run: node --test etc/nixos/modules/packages/agent/skills/test/refresh.test.mjs
+
       - name: Install opencode (latest, resilient)
         shell: bash
         run: |
