@@ -63,6 +63,10 @@ function archiveServer(bares, options = {}) {
     }
     const repo = match[1];
     counts.set(repo, (counts.get(repo) ?? 0) + 1);
+    if (options.corrupt) {
+      response.writeHead(200, { "content-type": "application/gzip" }).end(Buffer.from("not gzip"));
+      return;
+    }
     const bare = bares.get(repo);
     const answer = () => {
       if (!bare) {
@@ -208,6 +212,22 @@ test("an archive 404 is skipped, kept uncached and probed again", async () => {
     const second = await run(env);
     assert.equal(second.status, 0, second.stdout + second.stderr);
     assert.equal(counts.get("acme/skills"), 2);
+  } finally {
+    stop(server);
+  }
+});
+
+test("a corrupt archive is skipped and the reason names the unpack failure", async () => {
+  const work = workdir("corrupt");
+  publish(work, "acme/skills", { "skills/alpha/SKILL.md": "alpha\n" });
+  const { server, base } = await archiveServer(new Map(), { corrupt: true });
+  try {
+    const env = envFor(work, [{ name: "alpha", repo: "acme/skills", path: "skills/alpha" }], base);
+    const result = await run(env);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.match(result.stdout, /acme\/skills: gzip:/);
+    assert.doesNotMatch(result.stdout, /Error is not recoverable/);
+    assert.equal(state(work).repos["acme/skills"], undefined);
   } finally {
     stop(server);
   }

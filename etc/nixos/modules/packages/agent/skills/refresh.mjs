@@ -207,7 +207,7 @@ async function gitArchive(repo, head) {
       }
       return {
         ok: false,
-        reason: (result.stderr || "the archive did not unpack").trim().split("\n").pop(),
+        reason: (result.stderr || "the archive did not unpack").trim().split("\n")[0],
       };
     }
     // Archive root
