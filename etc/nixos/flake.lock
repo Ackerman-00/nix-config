@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-4wLZ0UzQLXKeFZTE+2lBZ7/uC/r6cCE50T3b+xTuygI=",
+        "narHash": "sha256-dvvEWf1pUnjeohO9AjmgmxWsCgWDEbwC8iAEIJwX4LE=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797230468,
-        "narHash": "sha256-BUBjWL4b4I5LKr0skMTpSxjIyUhEooqfSNTezE51BU8=",
+        "lastModified": 1797296967,
+        "narHash": "sha256-hdScJgOta6pKWpM+5CamRyF5T1PgifAsh44n6wKkDEQ=",
         "ref": "HEAD",
-        "rev": "8a3844c65371aa214cced8867ac00b5213df7986",
-        "revCount": 9171,
+        "rev": "28601086fb9a3b203a756bfde390a4afdd19d0ed",
+        "revCount": 9196,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "8a3844c65371aa214cced8867ac00b5213df7986",
+        "rev": "28601086fb9a3b203a756bfde390a4afdd19d0ed",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797194516,
-        "narHash": "sha256-v1/DnC5UwjAAzevTU8aF+q/+gF4pSF0lr+ENxWZ67i4=",
+        "lastModified": 1797297163,
+        "narHash": "sha256-xupPKLs5FVvddHThGkb2oKNQCkHmDhXjYincM2M46wk=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "1fe24c1f099e033c2f43f2c97ae8c0adeb1938bd",
+        "rev": "d777933d732bfc7bbd47d99d52a9919cfb1c3079",
         "type": "github"
       },
       "original": {
@@ -273,11 +273,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797186996,
-        "narHash": "sha256-ZJYtRI16vFnQR6eD8R9oAUUt86ECbj5zPsUVwILhH0c=",
+        "lastModified": 1797266746,
+        "narHash": "sha256-uHg+BCd2ENG/c21TrTZtZ2rXDxYc9OcgH5821XY2Emk=",
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
-        "rev": "cec1474cb7f0cdc1ebe1d7087694aeef2d297140",
+        "rev": "32e9f220648a35e8571540cbb7e9a54debde71c6",
         "type": "github"
       },
       "original": {
