@@ -474,6 +474,12 @@ def main():
     parser.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)))
     args = parser.parse_args()
 
+    if not os.path.isdir(args.agents_dir) or not os.path.isdir(args.opencode_dir):
+        parser.error(
+            "skill trees missing (agents-dir and opencode-dir must both exist);"
+            " refusing to regenerate from an empty tree"
+        )
+
     with open(args.lock) as handle:
         lock = json.load(handle)
     entries = lock["skills"]
