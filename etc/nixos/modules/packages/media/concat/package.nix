@@ -45,6 +45,14 @@ let
     vulkan-loader
     wayland
     libx11
+    libXcursor
+    libXi
+    libXrandr
+    libXrender
+    libXext
+    libXinerama
+    libXfixes
+    libxcb
   ];
 
   rpath = lib.makeLibraryPath runtimeDeps;
