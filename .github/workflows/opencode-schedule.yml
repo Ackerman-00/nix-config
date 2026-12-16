@@ -151,6 +151,11 @@ jobs:
             OCLOG="$RUNNER_TEMP/opencode-out.txt"
             MODEL="$model" timeout --signal=TERM --kill-after=60s "${left}s" \
               opencode run --standalone --model "$model" --agent build "$PROMPT" 2>&1 | tee "$OCLOG" || true
+            # success first (arch-nexus parity): an agent transcript quoting the error
+            # strings (repo greps, prompt text) must never reclassify a completed run
+            if grep -qx "run_id: $RUN_ID" .opencode-relay.md 2>/dev/null && grep -qix "status: complete" .opencode-relay.md; then
+              exit 0
+            fi
             if grep -qiE 'not available in (your|this) (country|region)|unavailable in (your|this) (country|region)|not supported in (your|this) (country|region)' "$OCLOG" 2>/dev/null; then
               echo "=== $model: not available in the runner region - skipping, no retry ==="
               region_hits=$((region_hits + 1))
@@ -167,9 +172,6 @@ jobs:
               echo "=== $model: server answered 'Reconnect OpenCode Console to continue' - stopping cascade, no retry ==="
               auth_hits=$((auth_hits + 1))
               break
-            fi
-            if grep -qx "run_id: $RUN_ID" .opencode-relay.md 2>/dev/null && grep -qix "status: complete" .opencode-relay.md; then
-              exit 0
             fi
             sleep 15
           done
