@@ -6,7 +6,7 @@
   ...
 }:
 let
-  version = "2.2.4";
+  version = "2.6.7";
   mcp-for-blender = pkgs.python3Packages.buildPythonApplication {
     pname = "mcp-for-blender";
     inherit version;
@@ -24,7 +24,7 @@ let
     meta = {
       description = "Community Blender MCP server (Model Context Protocol bridge for Blender)";
       homepage = "https://github.com/ahujasid/mcp-for-blender";
-      license = lib.licenses.mit;
+      license = lib.licenses.gpl3Plus;
       mainProgram = "mcp-for-blender";
     };
   };

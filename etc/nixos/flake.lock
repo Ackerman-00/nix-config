@@ -3,17 +3,17 @@
     "blender-mcp-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1792817415,
-        "narHash": "sha256-8D3DWeGAcffqwi0VUIpkoTLMzhG39CWj9OeaeRlT9OA=",
+        "lastModified": 1797414971,
+        "narHash": "sha256-RfkKS6hwrRG9YGsnTyE1hREvC7qP1DSbOBX6p+NVKuI=",
         "owner": "ahujasid",
         "repo": "mcp-for-blender",
-        "rev": "febcd90ece59c3416d7c55fd3723cea46bcaa59d",
+        "rev": "4cae3ff6fd797c89a04a954a27f837d7dbcebc78",
         "type": "github"
       },
       "original": {
         "owner": "ahujasid",
         "repo": "mcp-for-blender",
-        "rev": "febcd90ece59c3416d7c55fd3723cea46bcaa59d",
+        "rev": "4cae3ff6fd797c89a04a954a27f837d7dbcebc78",
         "type": "github"
       }
     },
@@ -118,16 +118,16 @@
     "mcp-youtube-transcript-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1793169388,
-        "narHash": "sha256-ouaPiGbi7cPm5vI1ClBoRwf/p+CUBvJ6boxrTlmOyzQ=",
-        "ref": "refs/tags/v0.8.3",
-        "rev": "fc6e33cfdc8618d375dc600bb54f0576d84615fe",
-        "revCount": 306,
+        "lastModified": 1796442147,
+        "narHash": "sha256-7daJT7JuZ0Y3e3qQ5en8bySKM7LHDpHsMjT9MHwQxc8=",
+        "ref": "refs/tags/v0.8.5",
+        "rev": "9c74eeb135d958ee4ee7d660af61a63d188b9e09",
+        "revCount": 320,
         "type": "git",
         "url": "https://github.com/jkawamoto/mcp-youtube-transcript.git"
       },
       "original": {
-        "ref": "refs/tags/v0.8.3",
+        "ref": "refs/tags/v0.8.5",
         "type": "git",
         "url": "https://github.com/jkawamoto/mcp-youtube-transcript.git"
       }

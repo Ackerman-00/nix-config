@@ -34,12 +34,12 @@
     };
 
     blender-mcp-src = {
-      url = "github:ahujasid/mcp-for-blender/febcd90ece59c3416d7c55fd3723cea46bcaa59d";
+      url = "github:ahujasid/mcp-for-blender/4cae3ff6fd797c89a04a954a27f837d7dbcebc78";
       flake = false;
     };
 
     mcp-youtube-transcript-src = {
-      url = "git+https://github.com/jkawamoto/mcp-youtube-transcript.git?ref=refs/tags/v0.8.3";
+      url = "git+https://github.com/jkawamoto/mcp-youtube-transcript.git?ref=refs/tags/v0.8.5";
       flake = false;
     };
 
