@@ -33,6 +33,7 @@ B. nix-update (finds the latest stable release, rewrites version and hashes):
 - Prefixed tags: add `--version-regex 'v(.*)'`
 - Only refresh hashes: `--version=skip`
 - Package file outside flake packages: `nix-update --override-filename <file> --url <github url> <attr>`
+- In the CI container the flake mount `/etc/nixos` is not a git toplevel, so nix-update fails with `Could not find a git repository relative to /etc/nixos`. Run it from the repo mount (`cd /repo`) or use method C (host tag + container `nix store prefetch-file`), which always works.
 
 C. Manual. Always works:
 1. Latest stable tag, on the host: `gh api repos/OWNER/REPO/releases/latest --jq .tag_name`. Ignore drafts and prereleases.
