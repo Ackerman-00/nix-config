@@ -5,13 +5,13 @@
 
 let
   pname = "openchamber";
-  version = "2.10.1";
+  version = "2.10.2";
 
   url = "https://github.com/openchamber/openchamber/releases/download/v${version}/OpenChamber-${version}-linux-x86_64.AppImage";
 
   src = pkgs.fetchurl {
     inherit url;
-    hash = "sha256-1zVTQx8UjJzaR/PlFkrA5ky9Pv86hS79+c9KywQHcR4=";
+    hash = "sha256-NTofhKut6teZtcZ5XloYNBZvp+MWQx9maEElWOyFWI0=";
   };
 
   extracted = pkgs.appimageTools.extract { inherit pname version src; };
