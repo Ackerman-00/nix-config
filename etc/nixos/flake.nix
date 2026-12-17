@@ -44,7 +44,7 @@
     };
 
     hyperframes-src = {
-      url = "git+https://github.com/heygen-com/hyperframes.git?rev=5dd5b1f708bf5128bfd0693bd3e33a53e5f9e124";
+      url = "git+https://github.com/heygen-com/hyperframes.git?rev=cb2a61c9dd899404b0c847311809d784f41545ca";
       flake = false;
     };
 

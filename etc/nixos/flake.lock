@@ -32,7 +32,7 @@
     "freebuff-feed": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-WU8qQk1RV7k/iotC2agfU/5LpcgcXREC6I+Fm8LisWI=",
+        "narHash": "sha256-mbTOekvJ/x7n8rsiONYBpLnjRCVQp6LvJYbaLc6Sk1E=",
         "type": "file",
         "url": "https://freebuff.com/api/desktop/updates/linux-x64-deb/latest-linux.yml"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797463763,
-        "narHash": "sha256-+FLZ4t2+86+JFfVpvC7V3pfEX6Ljgc5hT5NCd7qOIVY=",
+        "lastModified": 1797511046,
+        "narHash": "sha256-rOVuc1ArmNncMlN3A+1du9kE9mR5Mb360Ga1NNlJP2Q=",
         "ref": "HEAD",
-        "rev": "5dd5b1f708bf5128bfd0693bd3e33a53e5f9e124",
-        "revCount": 9262,
+        "rev": "cb2a61c9dd899404b0c847311809d784f41545ca",
+        "revCount": 9281,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "5dd5b1f708bf5128bfd0693bd3e33a53e5f9e124",
+        "rev": "cb2a61c9dd899404b0c847311809d784f41545ca",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797387490,
-        "narHash": "sha256-T5E6qexKamhDbnWgOfN/QK9RQA8lyuYC2ySdnDNzZLM=",
+        "lastModified": 1797471185,
+        "narHash": "sha256-TMv9MYdqNAxDhLYw0RFa67ZrFOfGrTOy4OGuqY0iew0=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "cb1073bddc9d0f3043e954751c61514d3534ce17",
+        "rev": "af6474ef1d3181679aec00c10964e366bcab0e17",
         "type": "github"
       },
       "original": {
