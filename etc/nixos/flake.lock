@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797539009,
-        "narHash": "sha256-Z6Sa7v8HAF7PbrLaeQgnNHUnlB+OGXoxRq8PS2prSxM=",
+        "lastModified": 1797568788,
+        "narHash": "sha256-ehVUK9vhMZhYDkkbmiqddEAQPGJmjoaJ4lrFLMThCPo=",
         "ref": "HEAD",
-        "rev": "53de54da1687be447312fdbf0efaf11ea837fdc8",
-        "revCount": 9295,
+        "rev": "ef9548e2d2a5f0ca9ba15c2c36f88277748e43ac",
+        "revCount": 9310,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "53de54da1687be447312fdbf0efaf11ea837fdc8",
+        "rev": "ef9548e2d2a5f0ca9ba15c2c36f88277748e43ac",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797516473,
-        "narHash": "sha256-YXmW+uEeQnNMi6lMX0Jb+vBUn9Bd/CZboeroIE4sUek=",
+        "lastModified": 1797570171,
+        "narHash": "sha256-yWldMLyuFMPlNysoTZyjokZzYhdwbXtB8dz703Fe75o=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "d58c4eb263070a70e9e32b4711a38299f901c885",
+        "rev": "714949138e2f9012ae257b0493c8e5b7475d35e0",
         "type": "github"
       },
       "original": {
