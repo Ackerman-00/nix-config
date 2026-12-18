@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797568788,
-        "narHash": "sha256-ehVUK9vhMZhYDkkbmiqddEAQPGJmjoaJ4lrFLMThCPo=",
+        "lastModified": 1797592138,
+        "narHash": "sha256-htow/KWf/QzguAukEYnC5eg2qId8se2HYXZotmxzWwk=",
         "ref": "HEAD",
-        "rev": "ef9548e2d2a5f0ca9ba15c2c36f88277748e43ac",
-        "revCount": 9310,
+        "rev": "08a9f3fa509f39db5f663b2936d4cfcf23c2a87c",
+        "revCount": 9352,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "ef9548e2d2a5f0ca9ba15c2c36f88277748e43ac",
+        "rev": "08a9f3fa509f39db5f663b2936d4cfcf23c2a87c",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
