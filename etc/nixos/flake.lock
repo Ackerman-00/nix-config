@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-l35rafcfXUvEdRiovsCKgJ0DLzArs7P5N5wQ/ixDc8I=",
+        "narHash": "sha256-wZelKbK8OxlYafJXSpCHCSyVPMSPDJwCkw3p3/6wAxE=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797680611,
-        "narHash": "sha256-T43mIiQohU/O1YWW1o2Q/K7ZbkmdAO2vLUFpZ2o5iUs=",
+        "lastModified": 1797698105,
+        "narHash": "sha256-M/50Wyxgz3tMTL8uvX6JdqzFqYJO4VZNRt2Ezhc0zL0=",
         "ref": "HEAD",
-        "rev": "a23a63c4da791baf07b3dce003d1543b05b2331b",
-        "revCount": 9411,
+        "rev": "0191c153aaab6cdffe7fed16f733fa6826879488",
+        "revCount": 9419,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "a23a63c4da791baf07b3dce003d1543b05b2331b",
+        "rev": "0191c153aaab6cdffe7fed16f733fa6826879488",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -176,7 +176,7 @@
     "omnirush-feed": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-P4H6OKZLNfte0iiE/yqNSx89hcfpLZFIfM2tG+zvvFg=",
+        "narHash": "sha256-gEqkShXa1lgLNPECSSgWRVvQ+gxBoaxuSLaEin/iMxs=",
         "type": "file",
         "url": "https://github.com/omnirush-ai/omnirush-gui/releases/latest/download/latest-linux.yml"
       },
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797657526,
-        "narHash": "sha256-iwVl9jsUHIQ7RFp/deSTU2+AgXMnyVQxh1Neuwxr0Cs=",
+        "lastModified": 1797693607,
+        "narHash": "sha256-333TTHAP1ugP86fjzxfxUW1faqMTV1UVHscpIGD66P4=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "34c6ef0820ada24ad8127f545ea5168ee01b6edc",
+        "rev": "920f4fb27fb49f900dc3b89e8bef3b35304f47b0",
         "type": "github"
       },
       "original": {
