@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797414674,
-        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
+        "lastModified": 1797631142,
+        "narHash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+        "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
         "type": "github"
       },
       "original": {
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797630069,
-        "narHash": "sha256-8HcHiUJOT+TY/Lim7LzR9uAvBxA0GZZFVmDhLAfRHB4=",
+        "lastModified": 1797655912,
+        "narHash": "sha256-32J/oqfdqti6DhmzJ4G7XLvuAepKCypHlU8mQgUqyqc=",
         "ref": "HEAD",
-        "rev": "5a3d165cccf4218177910b89e6a2dc60db2050eb",
-        "revCount": 9369,
+        "rev": "14b604de7c7fe5f1531245dfbc6a0e4d81216177",
+        "revCount": 9380,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "5a3d165cccf4218177910b89e6a2dc60db2050eb",
+        "rev": "14b604de7c7fe5f1531245dfbc6a0e4d81216177",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -176,7 +176,7 @@
     "omnirush-feed": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-QTBKgZQiaZVbk/YwIq5Ge/t4ihCkXMH0DApAsjgpycQ=",
+        "narHash": "sha256-P4H6OKZLNfte0iiE/yqNSx89hcfpLZFIfM2tG+zvvFg=",
         "type": "file",
         "url": "https://github.com/omnirush-ai/omnirush-gui/releases/latest/download/latest-linux.yml"
       },
