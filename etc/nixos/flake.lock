@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-NysVmfMDAuMkERThZC3YD9HfQj3kmg/wUyJBm9lfV/E=",
+        "narHash": "sha256-QhdWuCFXBzWzN/nOvEFLoCjrMkBbPWqq+Ko7CXzPEs8=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797741307,
-        "narHash": "sha256-wh444ve6hNV2V8Cp1yNnuu2r10ZEe5gZ3z2kqSZDGQI=",
+        "lastModified": 1797757069,
+        "narHash": "sha256-XNlO3dSPiNEZKGD4sjoKsXqUS6q6n6grwRSAATmlBY8=",
         "ref": "HEAD",
-        "rev": "0d3311732fed7533ec5594e64daf9b20efc52fae",
-        "revCount": 9443,
+        "rev": "a06b2f699b83fe53d987c3158f31c94f91ee1a5c",
+        "revCount": 9447,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "0d3311732fed7533ec5594e64daf9b20efc52fae",
+        "rev": "a06b2f699b83fe53d987c3158f31c94f91ee1a5c",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -176,7 +176,7 @@
     "omnirush-feed": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-gEqkShXa1lgLNPECSSgWRVvQ+gxBoaxuSLaEin/iMxs=",
+        "narHash": "sha256-WkCtnI0s0f9onyS55UpvhVCB5AIKz0lXVl8fJ/KOcEA=",
         "type": "file",
         "url": "https://github.com/omnirush-ai/omnirush-gui/releases/latest/download/latest-linux.yml"
       },
