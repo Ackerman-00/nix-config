@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-QhdWuCFXBzWzN/nOvEFLoCjrMkBbPWqq+Ko7CXzPEs8=",
+        "narHash": "sha256-GREYjj2uJHWN8c3bclUSphzx6ji0symHeP5Wqm7fH4I=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797757069,
-        "narHash": "sha256-XNlO3dSPiNEZKGD4sjoKsXqUS6q6n6grwRSAATmlBY8=",
+        "lastModified": 1797775857,
+        "narHash": "sha256-Cp3WcQKt8/veOtVpSWLWLoJEtZlLaZYKAiGnNe5+Trc=",
         "ref": "HEAD",
-        "rev": "a06b2f699b83fe53d987c3158f31c94f91ee1a5c",
-        "revCount": 9447,
+        "rev": "1bdf01f41ccef250a623749bc37160789a627c18",
+        "revCount": 9450,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "a06b2f699b83fe53d987c3158f31c94f91ee1a5c",
+        "rev": "1bdf01f41ccef250a623749bc37160789a627c18",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797738899,
-        "narHash": "sha256-ZGLAUlMClwQweh9oUU7DN+kex3Dr4QYVTzo8QsryFMk=",
+        "lastModified": 1797786436,
+        "narHash": "sha256-UUUE5va9yc0+SlHUGXLL0h/dVt+lSzN6DNpiKzmO+Z8=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "c584df834650fae7c197d4a4916f3636fa5bba92",
+        "rev": "94be94c04251dc2c58dfc12e66d2827e5d84549c",
         "type": "github"
       },
       "original": {
