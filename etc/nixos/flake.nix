@@ -34,7 +34,7 @@
     };
 
     blender-mcp-src = {
-      url = "github:ahujasid/mcp-for-blender/4cae3ff6fd797c89a04a954a27f837d7dbcebc78";
+      url = "github:ahujasid/mcp-for-blender/ed60f22a78d1a30e57178622092dcb6bda0fa9e6";
       flake = false;
     };
 
@@ -44,7 +44,7 @@
     };
 
     hyperframes-src = {
-      url = "git+https://github.com/heygen-com/hyperframes.git?rev=fc8917e71625dae3f700d48eac72b2a3eba9ac93";
+      url = "git+https://github.com/heygen-com/hyperframes.git?rev=78a0dea70297f70025aa852c665f801e70549bf3";
       flake = false;
     };
 

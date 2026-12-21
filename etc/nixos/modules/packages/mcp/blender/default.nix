@@ -6,7 +6,7 @@
   ...
 }:
 let
-  version = "2.6.7";
+  version = "2.7.0";
   mcp-for-blender = pkgs.python3Packages.buildPythonApplication {
     pname = "mcp-for-blender";
     inherit version;
