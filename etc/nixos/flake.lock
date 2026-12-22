@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797895189,
-        "narHash": "sha256-2V/4Rjnoj03zHPd8u4Y1iREXmCli9cF/SktcbP6Ge4I=",
+        "lastModified": 1797947730,
+        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "85679df5b9599b65f9585b2cd0a763839bc3b5e5",
+        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
         "type": "github"
       },
       "original": {
@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-+himDvuBw4oig73+NcqGK4VZXVhGFtcluJXVYHDVinQ=",
+        "narHash": "sha256-GoeX4dGWnS8wxD6kfXCe7OUH8/Bd7p7kxGmLDtyyWXw=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1797898177,
-        "narHash": "sha256-zo8GeN3oXq9jDACjN4J2vIhXunCrTaunCqhI0aPcY3I=",
+        "lastModified": 1797945612,
+        "narHash": "sha256-VZx/7RRWhWlgEAgD6UYaDThlYoP0cpuNS90juwFbUcM=",
         "ref": "HEAD",
-        "rev": "14a3b67253f3c37b55821950b8de2e8705ea41b1",
-        "revCount": 9498,
+        "rev": "b556c07bb205de80a86b2aa413ad324a5caafffe",
+        "revCount": 9544,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "14a3b67253f3c37b55821950b8de2e8705ea41b1",
+        "rev": "b556c07bb205de80a86b2aa413ad324a5caafffe",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797898405,
-        "narHash": "sha256-TnlOJ9fUmcUdBD61fWtJ2M1UfLZEtp1ypnXtyUMhPnk=",
+        "lastModified": 1797926755,
+        "narHash": "sha256-g6EZQFDjRkKOINwjvADUBK192xI9j0G8ApmMS80Dcg8=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "bffbc37889172ee50b83664b62b10de5c140a6c4",
+        "rev": "6290de3d7139ea18f082d043b81ceafe4a7bfc0d",
         "type": "github"
       },
       "original": {
