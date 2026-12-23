@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797947730,
-        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
+        "lastModified": 1798047849,
+        "narHash": "sha256-2i31FPtlkkKcV4AMkHLDzn9FttfS43mB614vQ1CWMcY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
+        "rev": "ed41c13dd52700787c21d860c1a916e142d2bd44",
         "type": "github"
       },
       "original": {
@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-alvP8aNrZVnB8kuC6g61aAXdSgpIIBsQ3HBc1vA2qz4=",
+        "narHash": "sha256-RrshsTPNOX8GYTTXfRdLF4FvaqjN/XVcK9sLZ0x2x5c=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798032072,
-        "narHash": "sha256-eIHAnjPUfOSbGRUt8dLnjH23mmSp2U72Pnve+zNaaO4=",
+        "lastModified": 1798063359,
+        "narHash": "sha256-vYRsFgHxci85nTP3I0c4pD/rmc9cLGexzDDcE/K7014=",
         "ref": "HEAD",
-        "rev": "7dcc36689ba26d7c1e9e312eed69f086998eaf96",
-        "revCount": 9611,
+        "rev": "8fd5917f4f3712fd6d1ff44cf89decf8426f0974",
+        "revCount": 9631,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "7dcc36689ba26d7c1e9e312eed69f086998eaf96",
+        "rev": "8fd5917f4f3712fd6d1ff44cf89decf8426f0974",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
