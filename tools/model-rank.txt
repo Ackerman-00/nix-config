@@ -22,9 +22,6 @@ nemotron-3.5-lightning-free
 iceman-free
 # Hy4 flash launch 2026-11-16 (Tencent): long-horizon coding regressed vs Hy4
 hy4-flash-free
-# 4M-token reasoning chat model, tools + PDF input, no independent coding score - source: https://opencode.ai/inference/v1/models 2026-12-05
-subq-savant-1.4-free
-
 # vetoed by owner: glm-5.3-flash-free, jev-1.13-free (see EXCLUDE in tools/model-cascade.sh)
-# retired from the live catalog (cascade script): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free, seaglass-alpha-free (2026-12-12)
-# live re-read 2026-12-11: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the 10 ids above and no unranked free id
+# retired from the live catalog (cascade script): inkling-2-small-free, crouton-alpha-free, flint-40b-free, beam-free, seaglass-alpha-free (2026-12-12), subq-savant-1.4-free (2026-12-23)
+# live re-read 2026-12-11: tools/model-cascade.sh against https://opencode.ai/inference/v1/models serves the 9 ids above and no unranked free id

@@ -18,8 +18,7 @@
       "opencode/big-pickle",
       "opencode/nemotron-3.5-lightning-free",
       "opencode/iceman-free",
-      "opencode/hy4-flash-free",
-      "opencode/subq-savant-1.4-free"
+      "opencode/hy4-flash-free"
     ],
     "max_rounds": 2,
     "cooldown_seconds": 45,
@@ -48,7 +47,6 @@
     "opencode/big-pickle",
     "opencode/nemotron-3.5-lightning-free",
     "opencode/iceman-free",
-    "opencode/hy4-flash-free",
-    "opencode/subq-savant-1.4-free"
+    "opencode/hy4-flash-free"
   ]
 }
