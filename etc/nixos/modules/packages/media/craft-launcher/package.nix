@@ -6,11 +6,11 @@
 
 let
   pname = "craft-launcher";
-  version = "0.21.1";
+  version = "0.21.2";
 
   url = "https://github.com/storytold/craft-launcher/releases/download/v${version}/artcraft-launcher-${version}-linux-x86_64.tar.gz";
 
-  hash = "sha256-qBPFpsUtYz5FOCf+OW540RhbxwYTRQ3kd2GYjMg2tSc=";
+  hash = "sha256-x+XG7nJf7ybHrOgDwJgVc6G+NWY9aGzQI/o1kdl2ovk=";
 
   src = fetchurl { inherit url hash; };
 
