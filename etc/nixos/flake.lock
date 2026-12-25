@@ -32,7 +32,7 @@
     "freebuff-feed": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-mbTOekvJ/x7n8rsiONYBpLnjRCVQp6LvJYbaLc6Sk1E=",
+        "narHash": "sha256-2gFx0fUvOGRPS1t78hM7edbc6RCv6F0roCXHniOfpBA=",
         "type": "file",
         "url": "https://freebuff.com/api/desktop/updates/linux-x64-deb/latest-linux.yml"
       },
@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-Kue6w2LdEiIm7+lwnn+BIhZwjuYQZFxqRPl5VezZzbs=",
+        "narHash": "sha256-fM/oDg622ldGhDEGG/HYdKa3x8VU1N/KGjjbzeQIYuU=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798127774,
-        "narHash": "sha256-U/6Bzl5C9cluT9StC/olllrNZM0WstsBO9VHcA54of4=",
+        "lastModified": 1798155582,
+        "narHash": "sha256-0Lc/SRkVgwOX43x9vQuraqLMXD8O8O78fUhuZdCpvmk=",
         "ref": "HEAD",
-        "rev": "3eb71f5abbad0334efc2f4a69bee4ba500933570",
-        "revCount": 9654,
+        "rev": "207bc8dae54dc9e51a3846787afb14b8b9fb8eac",
+        "revCount": 9677,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "3eb71f5abbad0334efc2f4a69bee4ba500933570",
+        "rev": "207bc8dae54dc9e51a3846787afb14b8b9fb8eac",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798145250,
-        "narHash": "sha256-OK/rkGh3ZwxT32kuQaO84819mvOaA2hsGMfcEbmli0I=",
+        "lastModified": 1798155414,
+        "narHash": "sha256-teYwcqHuM/obN9c5F9VcLRIGBY5TWyFomX+TZrh++Ts=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "3ad800ce8ed6679142572e6ac1d449bd475b08d1",
+        "rev": "7715b5890b61a92da2dad2f799e4b64990998cb4",
         "type": "github"
       },
       "original": {
