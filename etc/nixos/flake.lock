@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798081427,
-        "narHash": "sha256-jG8yArUAT/y+3AZhlIkb5jQvKiLwk5zS7Osvq5U5FvY=",
+        "lastModified": 1798249372,
+        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "46141248e1f027240150fe3c140c25ec66523efa",
+        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
         "type": "github"
       },
       "original": {
@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-4bGpKCUCxI/nTjSj018Pipa8WWBveBrqXTsKyC58Okg=",
+        "narHash": "sha256-HdsPNoKAYcW1LfCfnepGlMwnQO9plZXS3w1FstJxzNk=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798211388,
-        "narHash": "sha256-GGJe38nu1ylrDhOVbNuPBkrKyQpbUkskO3BVno/EorQ=",
+        "lastModified": 1798284158,
+        "narHash": "sha256-aMc5dnpvqfH3jrTyz5e96TJ3dBDpwacoOFcGhpYAi3w=",
         "ref": "HEAD",
-        "rev": "892602e4f8257c95a00a553315ca3e09bec647e4",
-        "revCount": 9712,
+        "rev": "66d3055dbf854e28baa6567b6c9781dfc1a25957",
+        "revCount": 9756,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "892602e4f8257c95a00a553315ca3e09bec647e4",
+        "rev": "66d3055dbf854e28baa6567b6c9781dfc1a25957",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -93,7 +93,7 @@
     "kokoro-pypi": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-o/hEfTJFHMRIY3yiHty+UUJIyqBvh774e22/8s2oZQk=",
+        "narHash": "sha256-iVdpIGfIK9PxC4xZcTXDnXNQ/tPHQAYbAiY0SVyGdb4=",
         "type": "file",
         "url": "https://pypi.org/pypi/kokoro-onnx/json"
       },
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798231023,
-        "narHash": "sha256-v6SyMthnCSY3degxNRPn9bG3Xj7zTrEgDuKHEhH8GMI=",
+        "lastModified": 1798283339,
+        "narHash": "sha256-CLRC+yCin5bHffAY/V2Rbk1Nnv/opH4XPhfZHOPA+so=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "206748f8f5c5bfde0d5ba2f360776ce9f3e6226e",
+        "rev": "db3a1d94e9ed39264436db49363a6bbe98a2cb8a",
         "type": "github"
       },
       "original": {
