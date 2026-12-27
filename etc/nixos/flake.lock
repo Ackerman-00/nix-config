@@ -20,7 +20,7 @@
     "concat-manifest": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-dFEhx+ZjMwem8SIJlSIqB3cqhfhds0lsTzuWQEkflEU=",
+        "narHash": "sha256-fZ2peIDYRxz93/VLwfNbKW4n9Zx36n+K9KfEAArvv/c=",
         "type": "file",
         "url": "https://github.com/jub0t/Concat/releases/latest/download/manifest.json"
       },
@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798249372,
-        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
+        "lastModified": 1798366254,
+        "narHash": "sha256-ch9pyThdDWHOs9VjXe6V+c+N6cGraKo5vWpSzxM32To=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
+        "rev": "e05b268846553278ff4a10ab21686c80ccd9547a",
         "type": "github"
       },
       "original": {
@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-GpwG0Jq9zy+L+P3hF8SeGB0DbOl0CsQKHQOGt3uIxA4=",
+        "narHash": "sha256-z0w0XwEHWTGNjBDwHSx5qfBscGQTrN3tPO8OmjyT2OY=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798338663,
-        "narHash": "sha256-ugwR9pvNb8oqY6BT3iPpQLUW1VYBXrltp/52VbziET4=",
+        "lastModified": 1798361497,
+        "narHash": "sha256-9zD7k+qhUvOAWlQBCUBTR6gbFtgoiX9vqW/9026RTEM=",
         "ref": "HEAD",
-        "rev": "dcfdf977bcc609cd8d85dfceca2b7c0673d9ca2f",
-        "revCount": 9859,
+        "rev": "90835b22a8ee82d6bf85c845ad69bd098bcb91af",
+        "revCount": 9886,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "dcfdf977bcc609cd8d85dfceca2b7c0673d9ca2f",
+        "rev": "90835b22a8ee82d6bf85c845ad69bd098bcb91af",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798345925,
-        "narHash": "sha256-83pFxi7RISxH/DdrdoYQYb0ToXT+639R6mcTArASBOo=",
+        "lastModified": 1798368307,
+        "narHash": "sha256-FMK/OIAdJf9kRR6lbqtvlUrzb5tSnkIugaZvkO3+yu4=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "0e2e9dc05948b1f13039f560cc23648ceee8858a",
+        "rev": "19e814cae20129755d3d038484bfda4739b05dfd",
         "type": "github"
       },
       "original": {
@@ -273,11 +273,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798345921,
-        "narHash": "sha256-p2FQmuDBh7RV9XWS2oEhyRsZBMtbh47DMfxMVSbGgQI=",
+        "lastModified": 1798359760,
+        "narHash": "sha256-QjYOiFXHAmVCUhVKnMhQL8huSvxVUyP1awxh7YjVk1w=",
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
-        "rev": "554ec6f11751f15b2403024a23aac85006460b5e",
+        "rev": "8ee4078cd2c2331d70c95b280a88d7cb1c5537ff",
         "type": "github"
       },
       "original": {
