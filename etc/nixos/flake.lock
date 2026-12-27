@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-HdsPNoKAYcW1LfCfnepGlMwnQO9plZXS3w1FstJxzNk=",
+        "narHash": "sha256-GpwG0Jq9zy+L+P3hF8SeGB0DbOl0CsQKHQOGt3uIxA4=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798284158,
-        "narHash": "sha256-aMc5dnpvqfH3jrTyz5e96TJ3dBDpwacoOFcGhpYAi3w=",
+        "lastModified": 1798338663,
+        "narHash": "sha256-ugwR9pvNb8oqY6BT3iPpQLUW1VYBXrltp/52VbziET4=",
         "ref": "HEAD",
-        "rev": "66d3055dbf854e28baa6567b6c9781dfc1a25957",
-        "revCount": 9756,
+        "rev": "dcfdf977bcc609cd8d85dfceca2b7c0673d9ca2f",
+        "revCount": 9859,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "66d3055dbf854e28baa6567b6c9781dfc1a25957",
+        "rev": "dcfdf977bcc609cd8d85dfceca2b7c0673d9ca2f",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -146,11 +146,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
@@ -162,11 +162,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "lastModified": 1798133650,
+        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798317979,
-        "narHash": "sha256-ajsWzodJPnZuzXQatI5Q7/mtT7uzyNN/XG1bTxvKLsY=",
+        "lastModified": 1798345925,
+        "narHash": "sha256-83pFxi7RISxH/DdrdoYQYb0ToXT+639R6mcTArASBOo=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "2c892bb8aaa3963b1446d2fe74d066c5259e9223",
+        "rev": "0e2e9dc05948b1f13039f560cc23648ceee8858a",
         "type": "github"
       },
       "original": {
@@ -273,11 +273,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798294950,
-        "narHash": "sha256-25My8Bm9vjkN+z+XT/WnG0OAGsOVIsnTixCsWXgkPK4=",
+        "lastModified": 1798345921,
+        "narHash": "sha256-p2FQmuDBh7RV9XWS2oEhyRsZBMtbh47DMfxMVSbGgQI=",
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
-        "rev": "5cf67d470ed7a3502b84189c175b8286583e8790",
+        "rev": "554ec6f11751f15b2403024a23aac85006460b5e",
         "type": "github"
       },
       "original": {
