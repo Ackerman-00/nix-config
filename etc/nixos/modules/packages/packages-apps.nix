@@ -24,7 +24,8 @@
       loupe
       mpv
       nautilus
-      proton-vpn
+      #proton-vpn metadata check (nixpkgs#607213)
+      (proton-vpn.overrideAttrs { dontCheckPythonMetadata = true; })
       qbittorrent
       sassc
       telegram-desktop

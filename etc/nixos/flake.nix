@@ -164,6 +164,27 @@
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
+          {
+            #python314 doc build (nixpkgs#607229)
+            nixpkgs.overlays = [
+              (
+                _final: prev:
+                let
+                  python = prev.python314.overrideAttrs (old: {
+                    passthru = old.passthru // {
+                      doc = old.passthru.doc.overrideAttrs {
+                        preBuildSphinx = "ln -s Doc/tools tools";
+                      };
+                    };
+                  });
+                in
+                {
+                  python314 = python;
+                  python3 = python;
+                }
+              )
+            ];
+          }
           ./hosts/quietcraft
           inputs.umbriel.nixosModules.default
           home-manager.nixosModules.home-manager
