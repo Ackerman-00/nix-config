@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, ... }:
 {
   imports = [
     ./modules/home-manager/programs/noctalia
