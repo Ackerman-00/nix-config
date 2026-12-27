@@ -18,7 +18,6 @@ let
     '';
   };
   kokoroPython = pkgs.python313;
-  kokoroPip = kokoroPython.pkgs.pip;
   pyTag = lib.concatStringsSep "." (lib.take 2 (lib.splitVersion kokoroPython.version));
   homeDir = config.users.users.ackerman.home;
   kokoroVenv = "${homeDir}/.local/share/hyperframes/kokoro-venv";
@@ -111,14 +110,15 @@ in
         }
         if ! kokoro_usable; then
           rm -rf "${kokoroVenv}"
-          ${kokoroPython}/bin/python3 -m venv --copies --without-pip "${kokoroVenv}"
+          #kokoro pip: bootstrap in venv (cross-env pip --python vendoring breaks)
+          ${kokoroPython}/bin/python3 -m venv --copies "${kokoroVenv}"
           for p in "${kokoroVenv}/bin/python" "${kokoroVenv}/bin/python3" "${kokoroVenv}/bin/python${pyTag}"; do
             [ -f "$p" ] || continue
             ${pkgs.patchelf}/bin/patchelf --force-rpath \
               --set-rpath "$(${pkgs.patchelf}/bin/patchelf --print-rpath "$p"):${zlibLib}:${gccLib}" "$p"
           done
-          ${kokoroPip}/bin/pip --python "${kokoroVenv}/bin/python" install --upgrade pip
-          ${kokoroPip}/bin/pip --python "${kokoroVenv}/bin/python" \
+          "${kokoroVenv}/bin/pip" install --upgrade pip
+          "${kokoroVenv}/bin/pip" \
             install "kokoro-onnx==${cfg.kokoroVersion}" "soundfile==${soundfileVersion}"
           "${kokoroVenv}/bin/python" -c 'import kokoro_onnx'
         fi
@@ -126,9 +126,9 @@ in
           "${kokoroVenv}/bin/python" -c 'import importlib.metadata as m; print(m.version("torch").split("+")[0], m.version("transformers"))' 2>/dev/null
         }
         if [ "$(musicgen_version || true)" != "${cfg.torchVersion} ${cfg.transformersVersion}" ]; then
-          ${kokoroPip}/bin/pip --python "${kokoroVenv}/bin/python" \
+          "${kokoroVenv}/bin/pip" \
             install "torch==${cfg.torchVersion}" --index-url https://download.pytorch.org/whl/cpu
-          ${kokoroPip}/bin/pip --python "${kokoroVenv}/bin/python" \
+          "${kokoroVenv}/bin/pip" \
             install "transformers==${cfg.transformersVersion}"
           "${kokoroVenv}/bin/python" -c 'import transformers, torch'
         fi
