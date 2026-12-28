@@ -16,6 +16,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    #umbriel cachix: own nixpkgs pin keeps cache hits - never follows
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     concat-manifest = {
