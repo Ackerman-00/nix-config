@@ -112,6 +112,10 @@ grep -q "firewall.enable = true" etc/nixos/modules/system/network.nix \
   && ok "firewall explicitly enabled" || fail "networking.firewall.enable not set explicitly"
 grep -q 'checkReversePath = "strict"' etc/nixos/modules/system/network.nix \
   && ok "reverse-path filtering pinned strict" || fail "networking.firewall.checkReversePath not pinned strict (26.11 defaults loose)"
+grep -q '"net.core.bpf_jit_enable" = 0' etc/nixos/modules/system/boot.nix \
+  && grep -q '"net.ipv4.icmp_echo_ignore_broadcasts" = 1' etc/nixos/modules/system/boot.nix \
+  && ok "kernel hardening sysctls pinned (bpf JIT off, no broadcast ICMP)" \
+  || fail "boot.nix kernel hardening sysctls missing (wiki.nixos.org/wiki/NixOS_Hardening)"
 grep -q "upower.enable = true" etc/nixos/modules/desktop/services.nix \
   && ok "upower enabled (Noctalia battery)" || fail "services.upower not enabled - Noctalia battery feature dead"
 
