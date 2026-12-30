@@ -19,6 +19,7 @@
       kdePackages.qt6ct
       kdePackages.qtstyleplugin-kvantum
       nwg-look
+      pipewire.jack
     ];
 
   };
