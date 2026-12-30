@@ -115,6 +115,7 @@ grep -q 'checkReversePath = "strict"' etc/nixos/modules/system/network.nix \
 grep -q '"net.core.bpf_jit_enable" = 0' etc/nixos/modules/system/boot.nix \
   && grep -q '"net.ipv4.icmp_echo_ignore_broadcasts" = 1' etc/nixos/modules/system/boot.nix \
   && grep -q '"net.ipv4.conf.all.secure_redirects" = 0' etc/nixos/modules/system/boot.nix \
+  && grep -q '"adfs"' etc/nixos/modules/system/boot.nix \
   && ok "kernel hardening sysctls pinned (bpf JIT off, no broadcast ICMP)" \
   || fail "boot.nix kernel hardening sysctls missing (wiki.nixos.org/wiki/NixOS_Hardening)"
 grep -q "upower.enable = true" etc/nixos/modules/desktop/services.nix \

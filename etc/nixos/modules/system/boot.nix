@@ -18,19 +18,30 @@
 
     # unused protocol and filesystem modules
     blacklistedKernelModules = [
+      "adfs"
+      "affs"
       "atm"
+      "befs"
       "can"
       "cramfs"
       "hfs"
       "hfsplus"
+      "hpfs"
       "jffs2"
+      "jfs"
+      "minix"
       "n_hdlc"
       "nfc"
+      "nilfs2"
+      "omfs"
+      "qnx4"
+      "qnx6"
       "qrtr"
       "rds"
       "rxrpc"
       "sctp"
       "tipc"
+      "ufs"
       "x25"
     ];
     consoleLogLevel = 3;
