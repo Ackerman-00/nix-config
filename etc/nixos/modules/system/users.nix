@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  security.sudo.execWheelOnly = true;
+
   users.users.ackerman = {
     isNormalUser = true;
     description = "Quietcraft";
