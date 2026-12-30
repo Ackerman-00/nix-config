@@ -80,6 +80,14 @@
             "output": 32768
           }
         },
+        "crux-alpha-free": {
+          "name": "Crux Alpha Free",
+          "modelID": "crux-alpha-free",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
+        },
         "muse-ember-1.1-free": {
           "name": "Muse Ember 1.1 Free",
           "modelID": "muse-ember-1.1-free",
