@@ -40,7 +40,7 @@
     };
 
     mcp-youtube-transcript-src = {
-      url = "git+https://github.com/jkawamoto/mcp-youtube-transcript.git?ref=refs/tags/v0.8.5";
+      url = "git+https://github.com/jkawamoto/mcp-youtube-transcript.git?ref=refs/tags/v0.8.6";
       flake = false;
     };
 

@@ -6,7 +6,7 @@
   ...
 }:
 let
-  version = "0.8.5";
+  version = "0.8.6";
   playwrightMcpVersion = "0.0.87";
   mcp-youtube-transcript = pkgs.python3Packages.buildPythonApplication {
     pname = "mcp-youtube-transcript";
