@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-gy5+qG8q0M6OWZbL+9PgcVWGw4LyTtx0SDJ7Y0iFTFU=",
+        "narHash": "sha256-wFFYQPVPRIrD+BYkeOY7SsNr9Z0biTSgWdNHklpnYYo=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798588284,
-        "narHash": "sha256-+r75u5wb/MQfks26OsMPdYw5F2iJelipqAP1kpEeaBA=",
+        "lastModified": 1798664621,
+        "narHash": "sha256-q3mQw3vPKn2mhJ1UyQJX0BpWG7k251YZtsYR28pe4jw=",
         "ref": "HEAD",
-        "rev": "dd73df8fbbd6dd3ae88fb303990a4b8bfff84dfc",
-        "revCount": 10034,
+        "rev": "ca8956e5f90c52b219b6301741571fbb5803312e",
+        "revCount": 10080,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "dd73df8fbbd6dd3ae88fb303990a4b8bfff84dfc",
+        "rev": "ca8956e5f90c52b219b6301741571fbb5803312e",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
