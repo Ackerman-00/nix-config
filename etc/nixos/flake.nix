@@ -102,12 +102,12 @@
         {
           formatting = pkgs.runCommand "check-nixfmt" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
             cd ${self}
-            find . -name '*.nix' -not -path './modules/desktop/umbriel/*' -not -name 'umbriel.nix' -not -name 'hardware-configuration.nix' -print0 | xargs -0 nixfmt --check
+            find . -name '*.nix' -not -name 'hardware-configuration.nix' -print0 | xargs -0 nixfmt --check
             touch $out
           '';
           statix = pkgs.runCommand "check-statix" { nativeBuildInputs = [ pkgs.statix ]; } ''
             cd ${self}
-            statix check -i 'hardware-configuration.nix' -i '*/umbriel/*' -i '*/umbriel.nix' .
+            statix check -i 'hardware-configuration.nix' .
             touch $out
           '';
           deadnix = pkgs.runCommand "check-deadnix" { nativeBuildInputs = [ pkgs.deadnix ]; } ''
