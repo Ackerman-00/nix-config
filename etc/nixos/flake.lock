@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798625128,
-        "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
+        "lastModified": 1798734104,
+        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
+        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
         "type": "github"
       },
       "original": {
@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-HuAh/AQnFaWPjXvGMW/GqOdyR9S15JPS6fKsj/M+1EA=",
+        "narHash": "sha256-PdmFrKEue8F8ZYji6MEJD6yPQhyhChWt9dK9OczTuXM=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798681813,
-        "narHash": "sha256-rPlj2vqnfQ1cvTacWvgNpOX84DJpG/QcB//8xa0cgd8=",
+        "lastModified": 1798747729,
+        "narHash": "sha256-RrVmVPfcXfqcwZC0R2YYX2WTgfBH9AV1Zthm8mj7RXA=",
         "ref": "HEAD",
-        "rev": "4dd2af4ff563dc07decdb00600a71f67bc340331",
-        "revCount": 10089,
+        "rev": "95e633ab88b0f741a1834702057b062b5adad968",
+        "revCount": 10098,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "4dd2af4ff563dc07decdb00600a71f67bc340331",
+        "rev": "95e633ab88b0f741a1834702057b062b5adad968",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -251,11 +251,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1798725880,
-        "narHash": "sha256-PDefB6DLPpo/F2762oliJg/ywEIrh/QEHnIq6+lts0U=",
+        "lastModified": 1798736571,
+        "narHash": "sha256-CmEHgIuIhv8qxyovsHwpTJLAPTxonWqnaisK0VWPUEY=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "24b6e42ebe19a03cdc2b880df376d1027e8cd8b9",
+        "rev": "89aa49b28e6d9b8744a72d83717bf0ae1634a117",
         "type": "github"
       },
       "original": {
@@ -273,11 +273,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798547955,
-        "narHash": "sha256-0xVgjP5OJ6mE8CM1t/zbGckuYBmR0y05r4EnKx+dhvg=",
+        "lastModified": 1798734370,
+        "narHash": "sha256-tlBl8+Q4HYsdFsjsSWkxnbiO93bcSxCBTj6sebBqcs8=",
         "owner": "noctalia-dev",
         "repo": "xdg-desktop-portal-umbriel",
-        "rev": "f34260097559cbb477a18fcb10a2b787471a9c8b",
+        "rev": "623b755610078a91aa2a42aeb190079164a393f0",
         "type": "github"
       },
       "original": {
