@@ -4,6 +4,7 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 2
 FAIL=0
+command -v python3 >/dev/null 2>&1 || { echo "FAIL python3 missing (bare nixos/nix builder has none) - run via the host or nix shell nixpkgs#python3"; exit 1; }
 fail() { echo "FAIL $1"; FAIL=1; }
 ok() { echo "OK   $1"; }
 
