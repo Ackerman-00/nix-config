@@ -6,8 +6,8 @@
   ...
 }:
 let
-  version = "0.8.6";
-  playwrightMcpVersion = "0.0.87";
+  version = "0.8.7";
+  playwrightMcpVersion = (builtins.fromJSON (builtins.readFile inputs.playwright-mcp-npm)).latest;
   mcp-youtube-transcript = pkgs.python3Packages.buildPythonApplication {
     pname = "mcp-youtube-transcript";
     inherit version;

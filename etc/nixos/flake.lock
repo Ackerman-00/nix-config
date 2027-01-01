@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798734104,
-        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
+        "lastModified": 1798822959,
+        "narHash": "sha256-tpjTkpqqz2Ycv+to7TDnCtRO4O4UtjpN5cqQ5/bnE6k=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
+        "rev": "4b19d9a87173599cbc6fe1b58d6ca4515d93fdd5",
         "type": "github"
       },
       "original": {
@@ -64,7 +64,7 @@
     "hyperframes-npm": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-PdmFrKEue8F8ZYji6MEJD6yPQhyhChWt9dK9OczTuXM=",
+        "narHash": "sha256-JLIz2c0MSlvkKCgm7sdKBVM8QiD5FDEadskxhlK1ooI=",
         "type": "file",
         "url": "https://registry.npmjs.org/-/package/hyperframes/dist-tags"
       },
@@ -76,16 +76,16 @@
     "hyperframes-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798747729,
-        "narHash": "sha256-RrVmVPfcXfqcwZC0R2YYX2WTgfBH9AV1Zthm8mj7RXA=",
+        "lastModified": 1798830445,
+        "narHash": "sha256-q4alia5AIlqd5UgtFf/UUmbrJaGbYA53IOUE/Hx0kTI=",
         "ref": "HEAD",
-        "rev": "95e633ab88b0f741a1834702057b062b5adad968",
-        "revCount": 10098,
+        "rev": "d4f52d7c965bf3d2498e54a67f3e7c8ed4763a6e",
+        "revCount": 10159,
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       },
       "original": {
-        "rev": "95e633ab88b0f741a1834702057b062b5adad968",
+        "rev": "d4f52d7c965bf3d2498e54a67f3e7c8ed4763a6e",
         "type": "git",
         "url": "https://github.com/heygen-com/hyperframes.git"
       }
@@ -118,16 +118,16 @@
     "mcp-youtube-transcript-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798619002,
-        "narHash": "sha256-iGIqxxR5scTsh86/kf1WLrDAh1nFAp0LxsHIsxILe+k=",
-        "ref": "refs/tags/v0.8.6",
-        "rev": "865bce975eb0bd766157aa1008784c60b9bfd98b",
-        "revCount": 327,
+        "lastModified": 1798790568,
+        "narHash": "sha256-Ig7JQVPClkObOH9fI1hq8fHcEWxCNucFFgl9PhhkKWc=",
+        "ref": "refs/tags/v0.8.7",
+        "rev": "ce938dc0cd3a9b07867ad527dd8f7e6675bdbe3d",
+        "revCount": 332,
         "type": "git",
         "url": "https://github.com/jkawamoto/mcp-youtube-transcript.git"
       },
       "original": {
-        "ref": "refs/tags/v0.8.6",
+        "ref": "refs/tags/v0.8.7",
         "type": "git",
         "url": "https://github.com/jkawamoto/mcp-youtube-transcript.git"
       }
@@ -146,11 +146,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798585937,
-        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+        "lastModified": 1798707818,
+        "narHash": "sha256-TbqgSnCgbXo0j6r/7eFWSHj5cYQFL4CGfG7kNivfRgU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+        "rev": "11059ad89cac3bcc4be50a035eeceb52e0545eec",
         "type": "github"
       },
       "original": {
@@ -185,6 +185,18 @@
         "url": "https://github.com/omnirush-ai/omnirush-gui/releases/latest/download/latest-linux.yml"
       }
     },
+    "playwright-mcp-npm": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-UjlBgvSsmFQdAYtFrIt1Ch645yCtu5Mv5j8hLP0u2dE=",
+        "type": "file",
+        "url": "https://registry.npmjs.org/-/package/@playwright%2Fmcp/dist-tags"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://registry.npmjs.org/-/package/@playwright%2Fmcp/dist-tags"
+      }
+    },
     "root": {
       "inputs": {
         "blender-mcp-src": "blender-mcp-src",
@@ -199,10 +211,24 @@
         "neurakeep-npm": "neurakeep-npm",
         "nixpkgs": "nixpkgs",
         "omnirush-feed": "omnirush-feed",
+        "playwright-mcp-npm": "playwright-mcp-npm",
+        "soundfile-pypi": "soundfile-pypi",
         "superpowers-src": "superpowers-src",
         "torch-pypi": "torch-pypi",
         "transformers-pypi": "transformers-pypi",
         "umbriel": "umbriel"
+      }
+    },
+    "soundfile-pypi": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-YwKXe505j7TQNdL3lcXhlVDJtK3Xdoz0CPg+wYkZp8U=",
+        "type": "file",
+        "url": "https://pypi.org/pypi/soundfile/json"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://pypi.org/pypi/soundfile/json"
       }
     },
     "superpowers-src": {

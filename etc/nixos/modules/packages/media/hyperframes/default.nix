@@ -23,7 +23,7 @@ let
   kokoroVenv = "${homeDir}/.local/share/hyperframes/kokoro-venv";
   zlibLib = lib.makeLibraryPath [ pkgs.zlib ];
   gccLib = lib.makeLibraryPath [ pkgs.gcc-unwrapped.lib ];
-  soundfileVersion = "0.13.1";
+  soundfileVersion = hf.pypiLatest inputs.soundfile-pypi;
 in
 {
   options.my.hyperframes = {
@@ -103,10 +103,14 @@ in
         kokoro_version() {
           "${kokoroVenv}/bin/python" -c 'import importlib.metadata as m; print(m.version("kokoro-onnx"))' 2>/dev/null
         }
+        soundfile_version() {
+          "${kokoroVenv}/bin/python" -c 'import importlib.metadata as m; print(m.version("soundfile"))' 2>/dev/null
+        }
         kokoro_usable() {
           [ -x "${kokoroVenv}/bin/python" ] || return 1
           [ "$(kokoro_version)" = "${cfg.kokoroVersion}" ] || return 1
-          "${kokoroVenv}/bin/python" -c 'import kokoro_onnx' >/dev/null 2>&1 || return 1
+          [ "$(soundfile_version)" = "${soundfileVersion}" ] || return 1
+          "${kokoroVenv}/bin/python" -c 'import kokoro_onnx, soundfile' >/dev/null 2>&1 || return 1
         }
         if ! kokoro_usable; then
           rm -rf "${kokoroVenv}"
@@ -120,7 +124,7 @@ in
           "${kokoroVenv}/bin/pip" install --upgrade pip
           "${kokoroVenv}/bin/pip" \
             install "kokoro-onnx==${cfg.kokoroVersion}" "soundfile==${soundfileVersion}"
-          "${kokoroVenv}/bin/python" -c 'import kokoro_onnx'
+          "${kokoroVenv}/bin/python" -c 'import kokoro_onnx, soundfile'
         fi
         musicgen_version() {
           "${kokoroVenv}/bin/python" -c 'import importlib.metadata as m; print(m.version("torch").split("+")[0], m.version("transformers"))' 2>/dev/null

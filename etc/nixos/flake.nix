@@ -40,12 +40,12 @@
     };
 
     mcp-youtube-transcript-src = {
-      url = "git+https://github.com/jkawamoto/mcp-youtube-transcript.git?ref=refs/tags/v0.8.6";
+      url = "git+https://github.com/jkawamoto/mcp-youtube-transcript.git?ref=refs/tags/v0.8.7";
       flake = false;
     };
 
     hyperframes-src = {
-      url = "git+https://github.com/heygen-com/hyperframes.git?rev=95e633ab88b0f741a1834702057b062b5adad968";
+      url = "git+https://github.com/heygen-com/hyperframes.git?rev=d4f52d7c965bf3d2498e54a67f3e7c8ed4763a6e";
       flake = false;
     };
 
@@ -76,6 +76,16 @@
 
     neurakeep-npm = {
       url = "file+https://registry.npmjs.org/-/package/neurakeep/dist-tags";
+      flake = false;
+    };
+
+    playwright-mcp-npm = {
+      url = "file+https://registry.npmjs.org/-/package/%40playwright%2Fmcp/dist-tags";
+      flake = false;
+    };
+
+    soundfile-pypi = {
+      url = "file+https://pypi.org/pypi/soundfile/json";
       flake = false;
     };
 
@@ -151,7 +161,7 @@
               nix-update --flake craft-launcher
               nix-update --flake helium
               nix-update --flake openchamber
-              nix flake update freebuff-feed omnirush-feed concat-manifest hyperframes-npm neurakeep-npm kokoro-pypi torch-pypi transformers-pypi
+              nix flake update freebuff-feed omnirush-feed concat-manifest hyperframes-npm neurakeep-npm playwright-mcp-npm kokoro-pypi soundfile-pypi torch-pypi transformers-pypi
             '';
           };
           hyperframes-skills = pkgs.callPackage ./modules/packages/media/hyperframes/skills.nix {
