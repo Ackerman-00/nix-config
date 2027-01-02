@@ -6,7 +6,9 @@
   ...
 }:
 let
-  version = "0.8.7";
+  version =
+    (builtins.fromTOML (builtins.readFile "${inputs.mcp-youtube-transcript-src}/pyproject.toml"))
+    .project.version;
   playwrightMcpVersion = (builtins.fromJSON (builtins.readFile inputs.playwright-mcp-npm)).latest;
   mcp-youtube-transcript = pkgs.python3Packages.buildPythonApplication {
     pname = "mcp-youtube-transcript";

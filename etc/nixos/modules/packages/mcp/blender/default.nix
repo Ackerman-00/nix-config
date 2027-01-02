@@ -6,7 +6,8 @@
   ...
 }:
 let
-  version = "2.7.1";
+  version =
+    (builtins.fromTOML (builtins.readFile "${inputs.blender-mcp-src}/pyproject.toml")).project.version;
   mcp-for-blender = pkgs.python3Packages.buildPythonApplication {
     pname = "mcp-for-blender";
     inherit version;
